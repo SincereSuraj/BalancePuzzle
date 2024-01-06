@@ -1,18 +1,15 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class ColliderStarter : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    IEnumerator Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        foreach(Transform child in transform)
+        {
+            child.gameObject.AddComponent<MeshCollider>().convex = true;
+            child.GetComponent<MeshCollider>().sharedMesh = child.GetComponent<MeshFilter>().sharedMesh;
+            yield return new WaitForSeconds(0.1f);
+        }
     }
 }
