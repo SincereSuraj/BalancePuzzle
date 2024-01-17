@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_SupportedDevices:
   - Gyroscope
-  m_UpdateMode: 1
+  - Gamepad
+  - AttitudeSensor
+  m_UpdateMode: 2
   m_MaxEventBytesPerUpdate: 5242880
   m_MaxQueuedEventsPerUpdate: 1000
   m_CompensateForScreenOrientation: 1
