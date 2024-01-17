@@ -25,7 +25,6 @@ namespace BalancePuzzle.Generator
                 {
                     GameObject mazeRing = Instantiate(mazeData[i].ringGameobject, mazeRingsParent.transform);
                     mazeRing.transform.rotation = Quaternion.Euler(0, j * mazeData[i].ringAngleOffset, 0);
-                    //mazeRing.transform.localScale = Vector3.one;
                 }
             }
         }
