@@ -8,5 +8,6 @@ namespace BalancePuzzle.Generator
     {
         public GameObject ringGameobject;
         public float ringAngleOffset;
+        public int howManyToDestory;
     }
 }
