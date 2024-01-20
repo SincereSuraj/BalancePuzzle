@@ -17,7 +17,7 @@ public class UIHandler : MonoBehaviour
     {
         gyroButtonObject = gyroButton.gameObject;
         joyStickButtonObject = joyStickButton.gameObject;
-        InputSystem.EnableDevice(AttitudeSensor.current);
+        InputSystem.EnableDevice(Accelerometer.current);
     }
 
     public void GyroButtonPressed()
@@ -29,7 +29,9 @@ public class UIHandler : MonoBehaviour
             gyroButtonObject.SetActive(false);
             joyStickButtonObject.SetActive(true);
             joyPad.SetActive(false);
-            InputSystem.EnableDevice(AttitudeSensor.current);
+#if !UNITY_EDITOR
+            InputSystem.EnableDevice(Accelerometer.current);
+#endif
         }
     }
     public void JoyStickButtonPressed()
@@ -41,7 +43,7 @@ public class UIHandler : MonoBehaviour
             gyroButtonObject.SetActive(true);
             joyStickButtonObject.SetActive(false);
             joyPad.SetActive(true);
-            InputSystem.DisableDevice(AttitudeSensor.current);
+            InputSystem.DisableDevice(Accelerometer.current);
         }
     }
     public void ExitButtonPressed()
@@ -54,6 +56,6 @@ public class UIHandler : MonoBehaviour
     }
     private void OnDestroy()
     {
-        InputSystem.DisableDevice(AttitudeSensor.current);
+        InputSystem.DisableDevice(Accelerometer.current);
     }
 }
