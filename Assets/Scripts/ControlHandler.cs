@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
-using Gyroscope = UnityEngine.InputSystem.Gyroscope;
 
 public class ControlHandler : MonoBehaviour
 {
@@ -9,11 +7,14 @@ public class ControlHandler : MonoBehaviour
     public Rigidbody body;
     public InputAction joyStickInput;
     public InputAction gyroInput;
-    public float rotationRate = 20, selfCenterRate = 3;
+
+    public float rotationRate = 20, maxTilt = 10;
+    public RectTransform joyStick;
 
     private bool joyStickState = false;         //To toggle between Gyro and joystick
     private Vector3 additiveInput, applyRotation = Vector3.zero;
     public void ChangeJoyStickState(bool newState)=> joyStickState = newState;
+
     private void Update()
     {
         CollectInput();
@@ -32,21 +33,15 @@ public class ControlHandler : MonoBehaviour
         }
         else
         {
-            Quaternion inp = gyroInput.ReadValue<Quaternion>();
-            additiveInput = inp.eulerAngles.normalized;
-            Debug.Log(inp.eulerAngles + " :::normalized " + inp.eulerAngles.normalized);
-        }
+            Vector3 inp = gyroInput.ReadValue<Vector3>().normalized * 3;
+            additiveInput =new Vector3(inp.y, 0, -inp.x);}
     }
     private void CalculateRotation()
     {
-        if (additiveInput.magnitude > 0)
-        {
-            applyRotation = new Vector3(Mathf.Clamp(applyRotation.x + rotationRate * additiveInput.x * Time.fixedDeltaTime, -10, 10), Mathf.Clamp(applyRotation.y + rotationRate * additiveInput.y * Time.fixedDeltaTime, -10, 10), Mathf.Clamp(applyRotation.z + rotationRate * additiveInput.z * Time.fixedDeltaTime, -10, 10));
-        }
-        else if(applyRotation.magnitude > 0)
-        {
-            applyRotation -= new Vector3(Mathf.Clamp(applyRotation.x * selfCenterRate * Time.fixedDeltaTime, -10, 10), Mathf.Clamp(applyRotation.y * selfCenterRate * Time.fixedDeltaTime, -10, 10), Mathf.Clamp(applyRotation.z * selfCenterRate * Time.fixedDeltaTime, -10, 10));
-        }
+        applyRotation = new Vector3(
+            Mathf.Lerp(applyRotation.x, maxTilt * additiveInput.x, Time.fixedDeltaTime * rotationRate), 
+            Mathf.Lerp(applyRotation.y, maxTilt * additiveInput.y, Time.fixedDeltaTime * rotationRate), 
+            Mathf.Lerp(applyRotation.z, maxTilt * additiveInput.z, Time.fixedDeltaTime * rotationRate));
     }
     private void ApplyRotation()
     {
