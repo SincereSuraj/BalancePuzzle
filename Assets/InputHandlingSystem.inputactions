@@ -1,33 +1,33 @@
 {
-    "name": "InputController",
+    "name": "InputHandlingSystem",
     "maps": [
         {
-            "name": "mazeInput",
-            "id": "7f78d465-c924-41e0-841f-d9ff86d3aeb4",
+            "name": "Controls",
+            "id": "63efa864-30cf-42aa-83f0-f815f7d26163",
             "actions": [
                 {
-                    "name": "Joystick",
+                    "name": "Accelerometer",
                     "type": "Value",
-                    "id": "364dcaec-b585-49c6-935a-5f98205eb2ad",
-                    "expectedControlType": "Vector2",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true
-                },
-                {
-                    "name": "gyroscope",
-                    "type": "Value",
-                    "id": "7596ae27-b867-46a4-a700-80b36e32c4b5",
+                    "id": "d1ae088d-9939-4b62-afca-7508376a2491",
                     "expectedControlType": "Vector3",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
                 },
                 {
-                    "name": "attitude",
+                    "name": "JoyStick",
                     "type": "Value",
-                    "id": "673ca9db-9702-4f3a-887c-9a14278c8c5c",
-                    "expectedControlType": "Quaternion",
+                    "id": "8fdd00eb-5202-4812-947a-fb8e2fc21f06",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "ScreenTouch",
+                    "type": "Value",
+                    "id": "6c41db05-6689-4339-b166-834ddc2b354e",
+                    "expectedControlType": "Touch",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
@@ -36,34 +36,34 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "9728149a-5e32-4959-b9ae-295d200fbbb1",
+                    "id": "4d3416f5-8231-48cd-90b8-de026f4428b5",
+                    "path": "<Accelerometer>/acceleration",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Accelerometer",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "157f6b17-558b-401c-914d-e34421956d76",
                     "path": "<Gamepad>/leftStick",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Joystick",
+                    "action": "JoyStick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "44ba6e45-a772-41b4-9ab3-ded5d351cbae",
-                    "path": "<Gyroscope>/angularVelocity",
+                    "id": "1f82d953-1e5f-4f17-8716-a65f02ff8c7b",
+                    "path": "<Touchscreen>/primaryTouch",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "gyroscope",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "6a13b3b0-1929-4cf3-af22-ea8cc3b9b53c",
-                    "path": "<Sensor>/attitude",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "attitude",
+                    "action": "ScreenTouch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
