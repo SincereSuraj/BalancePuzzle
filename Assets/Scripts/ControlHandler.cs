@@ -1,20 +1,23 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class ControlHandler : MonoBehaviour
 {
-
-    public Rigidbody body;
-    public InputAction joyStickInput;
-    public InputAction gyroInput;
+    public InputHandlingSystem inputs;
 
     public float rotationRate = 20, maxTilt = 10;
-    public RectTransform joyStick;
 
     private bool joyStickState = false;         //To toggle between Gyro and joystick
     private Vector3 additiveInput, applyRotation = Vector3.zero;
     public void ChangeJoyStickState(bool newState)=> joyStickState = newState;
 
+    private void Awake()
+    {
+        inputs = new InputHandlingSystem();
+    }
+    private void Start()
+    {
+        Screen.sleepTimeout = SleepTimeout.NeverSleep;
+    }
     private void Update()
     {
         CollectInput();
@@ -28,12 +31,13 @@ public class ControlHandler : MonoBehaviour
     {
         if (joyStickState)
         {
-            Vector2 inp = joyStickInput.ReadValue<Vector2>();
+            Vector2 inp = inputs.FindAction("JoyStick").ReadValue<Vector2>();
             additiveInput = new Vector3(inp.y, 0, -inp.x);
         }
         else
         {
-            Vector3 inp = gyroInput.ReadValue<Vector3>().normalized * 3;
+            Vector3 inp = inputs.FindAction("Accelerometer").ReadValue<Vector3>().normalized * 3;
+            inp = new Vector3(inp.x, inp.y, 0);
             additiveInput =new Vector3(inp.y, 0, -inp.x);}
     }
     private void CalculateRotation()
@@ -44,17 +48,15 @@ public class ControlHandler : MonoBehaviour
             Mathf.Lerp(applyRotation.z, maxTilt * additiveInput.z, Time.fixedDeltaTime * rotationRate));
     }
     private void ApplyRotation()
-    {
-        body.rotation = Quaternion.Euler(applyRotation);
+    { 
+        transform.rotation = Quaternion.Euler(applyRotation);
     }
     private void OnEnable()
     {
-        gyroInput.Enable();
-        joyStickInput.Enable();
+        inputs.Enable();
     }
     private void OnDisable()
     {
-        gyroInput.Disable();
-        joyStickInput.Disable();
+        inputs.Disable();
     }
 }
