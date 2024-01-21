@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.180284, g: 0.22571471, b: 0.30692416, a: 1}
+  m_IndirectSpecularColor: {r: 0.17278154, g: 0.21590899, b: 0.29784578, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -209,13 +209,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 479392380}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: 0, y: 6.9, z: -5.13}
+  m_LocalRotation: {x: 0.71159697, y: 0, z: 0, w: 0.70258796}
+  m_LocalPosition: {x: 0, y: 6.56, z: 0.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 60, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90.73, y: 0, z: 0}
 --- !u!114 &479392384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -385,13 +385,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1970136676}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.007707491, y: -0.90615714, z: 0.42254794, w: -0.01652877}
+  m_LocalRotation: {x: -0.013052432, y: -0.69829917, z: 0.7155737, w: -0.012737335}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 50, y: -182.09, z: 0}
+  m_LocalEulerAnglesHint: {x: 91.4, y: -182.09, z: 0}
 --- !u!114 &1970136679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -471,35 +471,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8b5aa9dbefbc6440b7ebc0119651e19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mazeData:
-  - ringGameobject: {fileID: 3791733870609014033, guid: eee3b45414742954e863ceb3d2604fd7,
-      type: 3}
-    ringAngleOffset: 60
-    howManyToDestory: 1
-  - ringGameobject: {fileID: 4408159481876133116, guid: fd4c9ec73c1b1a042b65b17f7c87f3ca,
-      type: 3}
-    ringAngleOffset: 22
-    howManyToDestory: 2
-  - ringGameobject: {fileID: 6055670645107964227, guid: 41baae0a39894b34cbbc36a4fb66c9db,
-      type: 3}
-    ringAngleOffset: 11
-    howManyToDestory: 2
-  - ringGameobject: {fileID: 8700587155181339298, guid: 6e653ca7289572d41a7d1e1920076f4f,
-      type: 3}
-    ringAngleOffset: 8
-    howManyToDestory: 2
-  - ringGameobject: {fileID: 4120956538953099808, guid: e8eca6db8ecc2384b9235c135dc59ea9,
-      type: 3}
-    ringAngleOffset: 7
-    howManyToDestory: 3
-  - ringGameobject: {fileID: 2922870489726379220, guid: b8d7a84867ea18c4fb3e40eea3f6348a,
-      type: 3}
-    ringAngleOffset: 5.8
-    howManyToDestory: 5
-  - ringGameobject: {fileID: 2510886008162276890, guid: 7f4b62bd8bc0d8f41b7d674606c8df09,
-      type: 3}
-    ringAngleOffset: 4.9
-    howManyToDestory: 0
+  mazeLevelDataSO: {fileID: 11400000, guid: d62ebc92a384e5e47a88bac1f4a7c898, type: 2}
 --- !u!114 &919132149209104554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -512,43 +484,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3f8a4d5a35670a49973a659af7d8cb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  body: {fileID: 919132149209104555}
-  joyStickInput:
-    m_Name: Joy Stick Input
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 177d922c-7e82-4096-a8bf-b4731402b419
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 317064d2-22be-4208-a1c5-e0e90a5e0589
-      m_Path: <Gamepad>/leftStick
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Joy Stick Input
-      m_Flags: 0
-    m_Flags: 0
-  gyroInput:
-    m_Name: Gyro Input
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 487c14b0-4f78-43a2-9b98-95ec2231c96b
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: b5dff9ab-7afc-40e5-ada6-4cde53249490
-      m_Path: <AttitudeSensor>/attitude
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Gyro Input
-      m_Flags: 0
-    m_Flags: 0
   rotationRate: 20
-  selfCenterRate: 3
+  maxTilt: 10
 --- !u!54 &919132149209104555
 Rigidbody:
   m_ObjectHideFlags: 0
