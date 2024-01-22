@@ -68,5 +68,6 @@ namespace BalancePuzzle.Generator
         }
 
         public Transform GetMazeRingParentTransform() => mazeRingParentTransform;
+        public MazeDataSO GetMazeDataSO() => mazeLevelDataSO;
     }
 }

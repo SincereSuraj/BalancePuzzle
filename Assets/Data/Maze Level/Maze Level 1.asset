@@ -21,11 +21,11 @@ MonoBehaviour:
   - ringGameobject: {fileID: 4408159481876133116, guid: fd4c9ec73c1b1a042b65b17f7c87f3ca,
       type: 3}
     ringAngleOffset: 22.5
-    howManyToDestory: 5
+    howManyToDestory: 2
   - ringGameobject: {fileID: 6055670645107964227, guid: 41baae0a39894b34cbbc36a4fb66c9db,
       type: 3}
     ringAngleOffset: 11
-    howManyToDestory: 5
+    howManyToDestory: 3
   - ringGameobject: {fileID: 8700587155181339298, guid: 6e653ca7289572d41a7d1e1920076f4f,
       type: 3}
     ringAngleOffset: 8.8

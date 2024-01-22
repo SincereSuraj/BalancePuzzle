@@ -39,6 +39,13 @@ namespace BalancePuzzle.EditorScripts
             randomSeedGenerateButton.clicked += OnRandomSeedGenerateButtonClicked;
             root.Add(randomSeedGenerateButton);
 
+            Button saveSeedButton = new()
+            {
+                text = "Save Seed"
+            };
+            saveSeedButton.clicked += SaveSeed;
+            root.Add(saveSeedButton);
+
             return root;
         }
 
@@ -52,6 +59,11 @@ namespace BalancePuzzle.EditorScripts
             {
                 Undo.RegisterCreatedObjectUndo(mazeRingParent.gameObject, "Undo Spawned Object");
             }
+        }
+
+        private void SaveSeed()
+        {
+            _mazeGenerator.GetMazeDataSO().levelSeed = _randomSeedValue;
         }
 
         public void DestroyMazeRingParentsImmidiate()
