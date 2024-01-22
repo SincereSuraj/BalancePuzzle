@@ -9,12 +9,4 @@ namespace BalancePuzzle.Generator
         public int levelSeed;
         public MazeData[] mazeData;
     }
-
-    [Serializable]
-    public class MazeData
-    {
-        public GameObject ringGameobject;
-        public float ringAngleOffset;
-        public int howManyToDestory;
-    }
 }

@@ -7,20 +7,21 @@ namespace BalancePuzzle.Generator
     {
         [SerializeField]
         private MazeDataSO mazeLevelDataSO;
+        [SerializeField]
+        private Transform mazeRingParentTransform;
 
         private void Start()
         {
-            SpwanRing();  
+            DestroyPreviousRingAndGenerateRing();  
         }
 
         private void SpwanRing()
         {
-            Random.InitState(mazeLevelDataSO.levelSeed);
             for (int i = 0; i < mazeLevelDataSO.mazeData.Length; i++)
             {
                 int totalLoops = Mathf.CeilToInt(360 / mazeLevelDataSO.mazeData[i].ringAngleOffset);
-                GameObject mazeRingsParent = new GameObject($"MazeRingsParent {i}");
-                mazeRingsParent.transform.SetParent(transform);
+                GameObject mazeRingsParent = new($"MazeRingsParent {i}");
+                mazeRingsParent.transform.SetParent(mazeRingParentTransform);
                 mazeRingsParent.transform.localScale = Vector3.one;
                 int howManyToDestroy = mazeLevelDataSO.mazeData[i].howManyToDestory;
                 int[] listOfIndexesOfNonSpawningParts = SelectUnspawnableRingParts(totalLoops, howManyToDestroy);
@@ -47,5 +48,25 @@ namespace BalancePuzzle.Generator
 
             return ringPartsToNotSpawn;
         }
+
+        private void DestroyPreviousRingAndGenerateRing()
+        {
+            Random.InitState(mazeLevelDataSO.levelSeed);
+            DestroyMazeRingParents();
+            SpwanRing();
+        }
+
+        public void GenerateRing(int seed)
+        {
+            Random.InitState(seed);
+            SpwanRing();
+        }
+
+        private void DestroyMazeRingParents()
+        {
+            foreach (Transform mazeParentTransform in mazeRingParentTransform) Destroy(mazeParentTransform.gameObject);
+        }
+
+        public Transform GetMazeRingParentTransform() => mazeRingParentTransform;
     }
 }
