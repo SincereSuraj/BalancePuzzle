@@ -8,5 +8,6 @@ namespace BalancePuzzle.Generator
     {
         public int levelSeed;
         public MazeData[] mazeData;
+        public GameObject block;
     }
 }
