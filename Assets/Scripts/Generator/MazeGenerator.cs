@@ -1,4 +1,5 @@
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace BalancePuzzle.Generator
@@ -27,8 +28,7 @@ namespace BalancePuzzle.Generator
                 mazeRingsParent.transform.SetParent(mazeRingParentTransform);
                 mazeRingsParent.transform.localScale = Vector3.one;
                 int howManyToDestroy = mazeLevelDataSO.mazeData[i].howManyToDestory;
-                _listOfIndexesOfNonSpawningParts = SelectRandomIndexesForNonSpawningParts(totalLoops, howManyToDestroy);
-                _listOfIndexesOfBlocksToBeGenerated = SelectRandomIndexesForBlocks(totalLoops, howManyToDestroy);
+                _listOfIndexesOfNonSpawningParts = SelectRingGapAndBlockIndexes(totalLoops, howManyToDestroy, out _listOfIndexesOfBlocksToBeGenerated);
 
                 for (int j = 0; j < totalLoops; j++)
                 {
@@ -45,37 +45,30 @@ namespace BalancePuzzle.Generator
             }
         }
 
-        private void SpawnBlock(Transform ringTransform)
+        private int[] SelectRingGapAndBlockIndexes(int numberOfPartsInRing, int howManyToDestroy, out int[] selectedBlockIndex)
         {
-            Vector3 center = ringTransform.GetComponent<MeshRenderer>().localBounds.center;
-            center.y = center.z = 0;
-            Instantiate(mazeLevelDataSO.block, center, Quaternion.identity, ringTransform);
-        }
-
-        private int[] SelectRandomIndexesForNonSpawningParts(int numberOfPartsInRing, int howManyToDestroy)
-        {
-            int[] ringPartsToNotSpawn = new int[howManyToDestroy];
-
-            for(int i = 0; i < ringPartsToNotSpawn.Length; i++)
+            if (howManyToDestroy <= 0)
             {
-                int selectedPart = Random.Range(0, numberOfPartsInRing);
+                selectedBlockIndex = new int[0];
+                return new int[0];
+            }
+            int[] ringPartsToNotSpawn = new int[howManyToDestroy];
+            int[] blockCount = new int[howManyToDestroy];
+
+            int sectionDivision = numberOfPartsInRing / howManyToDestroy;
+            int threshold = Mathf.RoundToInt(sectionDivision * Random.Range(0.2f, 0.5f));
+
+            for (int i = 0; i < howManyToDestroy; i++)
+            {
+                int selectedPart = Random.Range((i * sectionDivision + threshold), (i + 1) * sectionDivision);
+                int blockPart = Random.Range((i * sectionDivision), (i + 1) * sectionDivision);
+                if (selectedPart == blockPart) blockPart = Mathf.Min(++blockPart, (i + 1) * sectionDivision - 1);
+                blockCount[i] = blockPart;
                 ringPartsToNotSpawn[i] = selectedPart;
             }
 
+            selectedBlockIndex = blockCount;
             return ringPartsToNotSpawn;
-        }
-
-        private int[] SelectRandomIndexesForBlocks(int numberOfPartsInRing, int howManyBlocks)
-        {
-            int[] blockCount = new int[howManyBlocks];
-
-            for(int i = 0; i < blockCount.Length; i++)
-            {
-                int selectedPart = Random.Range(0, numberOfPartsInRing);
-                blockCount[i] = selectedPart;
-            }
-
-            return blockCount;
         }
 
         private void DestroyPreviousRingAndGenerateRing()
@@ -89,6 +82,13 @@ namespace BalancePuzzle.Generator
         {
             Random.InitState(seed);
             SpwanRing();
+        }
+
+        private void SpawnBlock(Transform ringTransform)
+        {
+            Vector3 center = ringTransform.GetComponent<MeshRenderer>().localBounds.center;
+            center.y = center.z = 0;
+            Instantiate(mazeLevelDataSO.block, center, Quaternion.identity, ringTransform);
         }
 
         private void DestroyMazeRingParents()
