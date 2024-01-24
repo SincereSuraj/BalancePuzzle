@@ -10,6 +10,9 @@ namespace BalancePuzzle.Generator
         [SerializeField]
         private Transform mazeRingParentTransform;
 
+        private int[] _listOfIndexesOfNonSpawningParts;
+        private int[] _listOfIndexesOfBlocksToBeGenerated;
+
         private void Start()
         {
             DestroyPreviousRingAndGenerateRing();  
@@ -24,19 +27,32 @@ namespace BalancePuzzle.Generator
                 mazeRingsParent.transform.SetParent(mazeRingParentTransform);
                 mazeRingsParent.transform.localScale = Vector3.one;
                 int howManyToDestroy = mazeLevelDataSO.mazeData[i].howManyToDestory;
-                int[] listOfIndexesOfNonSpawningParts = SelectUnspawnableRingParts(totalLoops, howManyToDestroy);
+                _listOfIndexesOfNonSpawningParts = SelectRandomIndexesForNonSpawningParts(totalLoops, howManyToDestroy);
+                _listOfIndexesOfBlocksToBeGenerated = SelectRandomIndexesForBlocks(totalLoops, howManyToDestroy);
 
                 for (int j = 0; j < totalLoops; j++)
                 {
-                    if (listOfIndexesOfNonSpawningParts.ToList().FindIndex(value => value == j) != -1) continue;
+                    if (_listOfIndexesOfNonSpawningParts.ToList().FindIndex(value => value == j) != -1) continue;
 
                     GameObject mazeRing = Instantiate(mazeLevelDataSO.mazeData[i].ringGameobject, mazeRingsParent.transform);
+                    if(i < mazeLevelDataSO.mazeData.Length - 2 &&
+                        _listOfIndexesOfBlocksToBeGenerated.ToList().FindIndex(value => value == j) != -1)
+                    {
+                        SpawnBlock(mazeRing.transform);
+                    }
                     mazeRing.transform.rotation = Quaternion.Euler(0, j * mazeLevelDataSO.mazeData[i].ringAngleOffset, 0);
                 }
             }
         }
 
-        private int[] SelectUnspawnableRingParts(int numberOfPartsInRing, int howManyToDestroy)
+        private void SpawnBlock(Transform ringTransform)
+        {
+            Vector3 center = ringTransform.GetComponent<MeshRenderer>().localBounds.center;
+            center.y = center.z = 0;
+            Instantiate(mazeLevelDataSO.block, center, Quaternion.identity, ringTransform);
+        }
+
+        private int[] SelectRandomIndexesForNonSpawningParts(int numberOfPartsInRing, int howManyToDestroy)
         {
             int[] ringPartsToNotSpawn = new int[howManyToDestroy];
 
@@ -47,6 +63,19 @@ namespace BalancePuzzle.Generator
             }
 
             return ringPartsToNotSpawn;
+        }
+
+        private int[] SelectRandomIndexesForBlocks(int numberOfPartsInRing, int howManyBlocks)
+        {
+            int[] blockCount = new int[howManyBlocks];
+
+            for(int i = 0; i < blockCount.Length; i++)
+            {
+                int selectedPart = Random.Range(0, numberOfPartsInRing);
+                blockCount[i] = selectedPart;
+            }
+
+            return blockCount;
         }
 
         private void DestroyPreviousRingAndGenerateRing()
@@ -68,6 +97,7 @@ namespace BalancePuzzle.Generator
         }
 
         public Transform GetMazeRingParentTransform() => mazeRingParentTransform;
+
         public MazeDataSO GetMazeDataSO() => mazeLevelDataSO;
     }
 }
