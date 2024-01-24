@@ -59,6 +59,7 @@ namespace BalancePuzzle.EditorScripts
             {
                 Undo.RegisterCreatedObjectUndo(mazeRingParent.gameObject, "Undo Spawned Object");
             }
+            Undo.RecordObject(_mazeGenerator, "Undo Scriptable Object");
         }
 
         private void SaveSeed()
