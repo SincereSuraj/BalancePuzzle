@@ -1,3 +1,4 @@
+using Helpers;
 using System.Linq;
 using UnityEngine;
 using static BalancePuzzle.Generator.MazeLevelData;
@@ -6,8 +7,8 @@ namespace BalancePuzzle.Generator
 {
     public class MazeGenerator : MonoBehaviour
     {
-        [SerializeField]
-        private MazeDataSO mazeLevelDataSO;
+        [field: SerializeField]
+        public MazeDataSO MazeLevelDataSO { get; private set; }
         [SerializeField]
         private Transform mazeRingParentTransform;
 
@@ -21,20 +22,49 @@ namespace BalancePuzzle.Generator
             DestroyPreviousRingAndGenerateRing();  
         }
 
+        private void LoadRing()
+        {
+            MazeLevelData mazeLevelData = JsonSaveLoad<MazeLevelData>.Load($"{GeneratorConstants.SaveLevelPath}/{MazeLevelDataSO.name}.json");
+
+            for (int i = 0; i < mazeLevelData.rings.Length; i++)
+            {
+                int totalLoops = Mathf.CeilToInt(360 / MazeLevelDataSO.mazeData[i].ringAngleOffset);
+                GameObject mazeRingsParent = new($"MazeRingsParent {i}");
+                mazeRingsParent.transform.SetParent(mazeRingParentTransform);
+                mazeRingsParent.transform.localScale = Vector3.one;
+
+                _listOfIndexesOfNonSpawningParts = mazeLevelData.rings[i].gaps;
+                _listOfIndexesOfBlocksToBeGenerated = mazeLevelData.rings[i].blocks;
+
+                for (int j = 0; j < totalLoops; j++)
+                {
+                    if (_listOfIndexesOfNonSpawningParts.ToList().FindIndex(value => value == j) != -1) continue;
+
+                    GameObject mazeRing = Instantiate(MazeLevelDataSO.mazeData[i].ringGameobject, mazeRingsParent.transform);
+                    if (i < MazeLevelDataSO.mazeData.Length - 2 &&
+                        _listOfIndexesOfBlocksToBeGenerated.ToList().FindIndex(value => value == j) != -1)
+                    {
+                        SpawnBlock(mazeRing.transform);
+                    }
+                    mazeRing.transform.rotation = Quaternion.Euler(0, j * MazeLevelDataSO.mazeData[i].ringAngleOffset, 0);
+                }
+            }
+        }
+
         private void SpwanRing()
         {
             MazeLevelData = new MazeLevelData()
             {
-                rings = new Ring[mazeLevelDataSO.mazeData.Length]
+                rings = new Ring[MazeLevelDataSO.mazeData.Length]
             };
 
-            for (int i = 0; i < mazeLevelDataSO.mazeData.Length; i++)
+            for (int i = 0; i < MazeLevelDataSO.mazeData.Length; i++)
             {
-                int totalLoops = Mathf.CeilToInt(360 / mazeLevelDataSO.mazeData[i].ringAngleOffset);
+                int totalLoops = Mathf.CeilToInt(360 / MazeLevelDataSO.mazeData[i].ringAngleOffset);
                 GameObject mazeRingsParent = new($"MazeRingsParent {i}");
                 mazeRingsParent.transform.SetParent(mazeRingParentTransform);
                 mazeRingsParent.transform.localScale = Vector3.one;
-                int howManyToDestroy = mazeLevelDataSO.mazeData[i].howManyToDestory;
+                int howManyToDestroy = MazeLevelDataSO.mazeData[i].howManyToDestory;
                 _listOfIndexesOfNonSpawningParts = SelectRingGapAndBlockIndexes(totalLoops, howManyToDestroy, out _listOfIndexesOfBlocksToBeGenerated);
 
                 MazeLevelData.rings[i] = new Ring()
@@ -47,13 +77,13 @@ namespace BalancePuzzle.Generator
                 {
                     if (_listOfIndexesOfNonSpawningParts.ToList().FindIndex(value => value == j) != -1) continue;
 
-                    GameObject mazeRing = Instantiate(mazeLevelDataSO.mazeData[i].ringGameobject, mazeRingsParent.transform);
-                    if(i < mazeLevelDataSO.mazeData.Length - 2 &&
+                    GameObject mazeRing = Instantiate(MazeLevelDataSO.mazeData[i].ringGameobject, mazeRingsParent.transform);
+                    if(i < MazeLevelDataSO.mazeData.Length - 2 &&
                         _listOfIndexesOfBlocksToBeGenerated.ToList().FindIndex(value => value == j) != -1)
                     {
                         SpawnBlock(mazeRing.transform);
                     }
-                    mazeRing.transform.rotation = Quaternion.Euler(0, j * mazeLevelDataSO.mazeData[i].ringAngleOffset, 0);
+                    mazeRing.transform.rotation = Quaternion.Euler(0, j * MazeLevelDataSO.mazeData[i].ringAngleOffset, 0);
                 }
             }
         }
@@ -86,9 +116,10 @@ namespace BalancePuzzle.Generator
 
         private void DestroyPreviousRingAndGenerateRing()
         {
-            Random.InitState(mazeLevelDataSO.levelSeed);
+            Random.InitState(MazeLevelDataSO.levelSeed);
             DestroyMazeRingParents();
-            SpwanRing();
+            //SpwanRing();
+            LoadRing();
         }
 
         public void GenerateRing(int seed)
@@ -101,7 +132,7 @@ namespace BalancePuzzle.Generator
         {
             Vector3 center = ringTransform.GetComponent<MeshRenderer>().localBounds.center;
             center.y = center.z = 0;
-            Instantiate(mazeLevelDataSO.block, center, Quaternion.identity, ringTransform);
+            Instantiate(MazeLevelDataSO.block, center, Quaternion.identity, ringTransform);
         }
 
         private void DestroyMazeRingParents()
@@ -110,7 +141,5 @@ namespace BalancePuzzle.Generator
         }
 
         public Transform GetMazeRingParentTransform() => mazeRingParentTransform;
-
-        public MazeDataSO GetMazeDataSO() => mazeLevelDataSO;
     }
 }
