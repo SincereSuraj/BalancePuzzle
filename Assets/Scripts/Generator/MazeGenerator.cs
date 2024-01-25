@@ -1,6 +1,6 @@
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
+using static BalancePuzzle.Generator.MazeLevelData;
 
 namespace BalancePuzzle.Generator
 {
@@ -14,6 +14,8 @@ namespace BalancePuzzle.Generator
         private int[] _listOfIndexesOfNonSpawningParts;
         private int[] _listOfIndexesOfBlocksToBeGenerated;
 
+        public MazeLevelData MazeLevelData { get; private set; }
+
         private void Start()
         {
             DestroyPreviousRingAndGenerateRing();  
@@ -21,6 +23,11 @@ namespace BalancePuzzle.Generator
 
         private void SpwanRing()
         {
+            MazeLevelData = new MazeLevelData()
+            {
+                rings = new Ring[mazeLevelDataSO.mazeData.Length]
+            };
+
             for (int i = 0; i < mazeLevelDataSO.mazeData.Length; i++)
             {
                 int totalLoops = Mathf.CeilToInt(360 / mazeLevelDataSO.mazeData[i].ringAngleOffset);
@@ -29,6 +36,12 @@ namespace BalancePuzzle.Generator
                 mazeRingsParent.transform.localScale = Vector3.one;
                 int howManyToDestroy = mazeLevelDataSO.mazeData[i].howManyToDestory;
                 _listOfIndexesOfNonSpawningParts = SelectRingGapAndBlockIndexes(totalLoops, howManyToDestroy, out _listOfIndexesOfBlocksToBeGenerated);
+
+                MazeLevelData.rings[i] = new Ring()
+                {
+                    gaps = _listOfIndexesOfNonSpawningParts,
+                    blocks = _listOfIndexesOfBlocksToBeGenerated
+                };
 
                 for (int j = 0; j < totalLoops; j++)
                 {
