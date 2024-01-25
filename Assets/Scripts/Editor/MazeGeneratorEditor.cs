@@ -1,4 +1,5 @@
 using BalancePuzzle.Generator;
+using Helpers;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -9,6 +10,7 @@ namespace BalancePuzzle.EditorScripts
     public class MazeGeneratorEditor : Editor
     {
         private MazeGenerator _mazeGenerator;
+        private SerializedObject _serializedObject;
 
         private TextField _randomSeedTextField;
         private int _randomSeedValue;
@@ -16,6 +18,7 @@ namespace BalancePuzzle.EditorScripts
         private void OnEnable()
         {
             _mazeGenerator = (MazeGenerator)target;
+            _serializedObject = new SerializedObject(_mazeGenerator);
         }
 
         public override VisualElement CreateInspectorGUI()
@@ -55,16 +58,17 @@ namespace BalancePuzzle.EditorScripts
             _randomSeedTextField.value = _randomSeedValue.ToString();
             DestroyMazeRingParentsImmidiate();
             _mazeGenerator.GenerateRing(_randomSeedValue);
-            foreach(Transform mazeRingParent in _mazeGenerator.GetMazeRingParentTransform())
+            foreach (Transform mazeRingParent in _mazeGenerator.GetMazeRingParentTransform())
             {
                 Undo.RegisterCreatedObjectUndo(mazeRingParent.gameObject, "Undo Spawned Object");
             }
-            Undo.RecordObject(_mazeGenerator, "Undo Scriptable Object");
         }
 
         private void SaveSeed()
         {
+            Undo.RecordObject(_mazeGenerator.GetMazeDataSO(), "Undo Scriptable Object");
             _mazeGenerator.GetMazeDataSO().levelSeed = _randomSeedValue;
+            JsonSaveLoad<MazeLevelData>.Save($"{GeneratorConstants.SaveLevelPath}/{_mazeGenerator.GetMazeDataSO().name}.json", _mazeGenerator.MazeLevelData);
         }
 
         public void DestroyMazeRingParentsImmidiate()
