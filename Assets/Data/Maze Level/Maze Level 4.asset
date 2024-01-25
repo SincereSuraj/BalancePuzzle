@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9303ca050b5b8bb4f8f07702934c22c5, type: 3}
   m_Name: Maze Level 4
   m_EditorClassIdentifier: 
-  levelSeed: 55035
+  levelSeed: 4214234
   mazeData:
   - ringGameobject: {fileID: 3791733870609014033, guid: eee3b45414742954e863ceb3d2604fd7,
       type: 3}

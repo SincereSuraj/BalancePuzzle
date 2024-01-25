@@ -66,9 +66,9 @@ namespace BalancePuzzle.EditorScripts
 
         private void SaveSeed()
         {
-            Undo.RecordObject(_mazeGenerator.GetMazeDataSO(), "Undo Scriptable Object");
-            _mazeGenerator.GetMazeDataSO().levelSeed = _randomSeedValue;
-            JsonSaveLoad<MazeLevelData>.Save($"{GeneratorConstants.SaveLevelPath}/{_mazeGenerator.GetMazeDataSO().name}.json", _mazeGenerator.MazeLevelData);
+            Undo.RecordObject(_mazeGenerator.MazeLevelDataSO, "Undo Scriptable Object");
+            _mazeGenerator.MazeLevelDataSO.levelSeed = _randomSeedValue;
+            JsonSaveLoad<MazeLevelData>.Save($"{GeneratorConstants.SaveLevelPath}/{_mazeGenerator.MazeLevelDataSO.name}.json", _mazeGenerator.MazeLevelData);
         }
 
         public void DestroyMazeRingParentsImmidiate()
