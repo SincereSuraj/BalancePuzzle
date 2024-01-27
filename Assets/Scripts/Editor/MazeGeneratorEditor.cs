@@ -58,9 +58,13 @@ namespace BalancePuzzle.EditorScripts
             _randomSeedTextField.value = _randomSeedValue.ToString();
             DestroyMazeRingParentsImmidiate();
             _mazeGenerator.GenerateRing(_randomSeedValue);
-            foreach (Transform mazeRingParent in _mazeGenerator.GetMazeRingParentTransform())
+            foreach (Transform mazeRingParent in _mazeGenerator.MazeRingParentTransform)
             {
-                Undo.RegisterCreatedObjectUndo(mazeRingParent.gameObject, "Undo Spawned Object");
+                Undo.RegisterCreatedObjectUndo(mazeRingParent.gameObject, "Undo MazeRingParent Object");
+            }
+            foreach (Transform baserRing in _mazeGenerator.BaseRingParentTransform)
+            {
+                Undo.RegisterCreatedObjectUndo(baserRing.gameObject, "Undo BaseRing Object");
             }
         }
 
@@ -68,14 +72,22 @@ namespace BalancePuzzle.EditorScripts
         {
             Undo.RecordObject(_mazeGenerator.MazeLevelDataSO, "Undo Scriptable Object");
             _mazeGenerator.MazeLevelDataSO.levelSeed = _randomSeedValue;
-            JsonSaveLoad<MazeLevel>.Save($"{GeneratorConstants.SaveLevelPath}/{_mazeGenerator.MazeLevelDataSO.name}.json", _mazeGenerator.MazeLevelData);
+            MazeJsonString mazeJsonString = CreateInstance<MazeJsonString>();
+            mazeJsonString.levelJsonString = JsonUtility.ToJson(_mazeGenerator.MazeLevelData, true);
+            AssetDatabase.CreateAsset(mazeJsonString, $"{GeneratorConstants.SaveLevelPath}/{_mazeGenerator.MazeLevelDataSO.name}.asset");
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
         }
 
         public void DestroyMazeRingParentsImmidiate()
         {
-            while(_mazeGenerator.GetMazeRingParentTransform().childCount > 0)
+            while(_mazeGenerator.MazeRingParentTransform.childCount > 0)
             {
-                DestroyImmediate(_mazeGenerator.GetMazeRingParentTransform().GetChild(0).gameObject);
+                DestroyImmediate(_mazeGenerator.MazeRingParentTransform.GetChild(0).gameObject);
+            }
+            while(_mazeGenerator.BaseRingParentTransform.childCount > 0)
+            {
+                DestroyImmediate(_mazeGenerator.BaseRingParentTransform.GetChild(0).gameObject);
             }
         }
     }

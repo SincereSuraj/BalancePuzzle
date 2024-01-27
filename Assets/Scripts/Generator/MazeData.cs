@@ -7,6 +7,7 @@ namespace BalancePuzzle.Generator
     public class MazeData
     {
         public GameObject ringGameobject;
+        public GameObject baseRingGameobject;
         public float ringAngleOffset;
     }
 }

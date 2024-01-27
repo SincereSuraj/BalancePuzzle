@@ -7,5 +7,6 @@ namespace BalancePuzzle.Generator
     public class MazeLevelData
     {
         public int howManyToDestory;
+        public int howManyBlocks;
     }
 }
