@@ -1,7 +1,5 @@
-using Helpers;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using static BalancePuzzle.Generator.MazeLevel;
 
 namespace BalancePuzzle.Generator
@@ -72,8 +70,8 @@ namespace BalancePuzzle.Generator
                 GameObject mazeRingsParent = new($"MazeRingsParent {i}");
                 mazeRingsParent.transform.SetParent(MazeRingParentTransform);
                 mazeRingsParent.transform.localScale = Vector3.one;
-                int howManyToDestroy = MazeLevelDataSO.mazeData[i].howManyToDestory;
-                _listOfIndexesOfNonSpawningParts = SelectRingGapAndBlockIndexes(totalLoops, howManyToDestroy, out _listOfIndexesOfBlocksToBeGenerated);
+                int gapCount = MazeLevelDataSO.mazeData[i].gapCount;
+                _listOfIndexesOfNonSpawningParts = SelectRingGapAndBlockIndexes(totalLoops, gapCount, out _listOfIndexesOfBlocksToBeGenerated);
 
                 MazeLevelData.rings[i] = new Ring()
                 {

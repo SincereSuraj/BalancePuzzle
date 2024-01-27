@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levelSeed: 2521
   mazeData:
-  - howManyToDestory: 1
-    howManyBlocks: 0
-  - howManyToDestory: 1
-    howManyBlocks: 0
-  - howManyToDestory: 1
-    howManyBlocks: 0
-  - howManyToDestory: 1
-    howManyBlocks: 0
+  - gapCount: 1
+    blockCount: 1
+  - gapCount: 1
+    blockCount: 1
+  - gapCount: 1
+    blockCount: 1
+  - gapCount: 0
+    blockCount: 0

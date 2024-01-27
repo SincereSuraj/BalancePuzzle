@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levelJsonString: "{\n    \"rings\": [\n        {\n            \"gaps\": [\n               
     4\n            ],\n            \"blocks\": [\n                2\n           
-    ]\n        },\n        {\n            \"gaps\": [\n                9\n           
-    ],\n            \"blocks\": [\n                12\n            ]\n        },\n       
-    {\n            \"gaps\": [\n                22\n            ],\n            \"blocks\":
-    [\n                1\n            ]\n        },\n        {\n            \"gaps\":
-    [\n                19\n            ],\n            \"blocks\": [\n               
-    9\n            ]\n        }\n    ]\n}"
+    ]\n        },\n        {\n            \"gaps\": [\n                10\n           
+    ],\n            \"blocks\": [\n                5\n            ]\n        },\n       
+    {\n            \"gaps\": [\n                21\n            ],\n            \"blocks\":
+    [\n                27\n            ]\n        },\n        {\n            \"gaps\":
+    [],\n            \"blocks\": []\n        }\n    ]\n}"
