@@ -1,6 +1,7 @@
 using Helpers;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using static BalancePuzzle.Generator.MazeLevel;
 
 namespace BalancePuzzle.Generator
@@ -11,8 +12,12 @@ namespace BalancePuzzle.Generator
         public MazeDataSO MazeDataSO { get; private set; }
         [field: SerializeField]
         public MazeLevelDataSO MazeLevelDataSO { get; private set; }
-        [SerializeField]
-        private Transform mazeRingParentTransform;
+        [field: SerializeField]
+        public MazeJsonString MazeLevelJsonString { get; private set; }
+        [field: SerializeField]
+        public Transform MazeRingParentTransform {get; private set; }
+        [field: SerializeField]
+        public Transform BaseRingParentTransform { get; private set; }
 
         private int[] _listOfIndexesOfNonSpawningParts;
         private int[] _listOfIndexesOfBlocksToBeGenerated;
@@ -26,18 +31,19 @@ namespace BalancePuzzle.Generator
 
         private void LoadRing()
         {
-            MazeLevel mazeLevelData = JsonSaveLoad<MazeLevel>.Load($"{GeneratorConstants.SaveLevelPath}/{MazeLevelDataSO.name}.json");
+            MazeLevel mazeLevelData = JsonUtility.FromJson<MazeLevel>(MazeLevelJsonString.levelJsonString);
 
             for (int i = 0; i < mazeLevelData.rings.Length; i++)
             {
                 int totalLoops = Mathf.CeilToInt(360 / MazeDataSO.mazeData[i].ringAngleOffset);
                 GameObject mazeRingsParent = new($"MazeRingsParent {i}");
-                mazeRingsParent.transform.SetParent(mazeRingParentTransform);
+                mazeRingsParent.transform.SetParent(MazeRingParentTransform);
                 mazeRingsParent.transform.localScale = Vector3.one;
 
                 _listOfIndexesOfNonSpawningParts = mazeLevelData.rings[i].gaps;
                 _listOfIndexesOfBlocksToBeGenerated = mazeLevelData.rings[i].blocks;
 
+                Instantiate(MazeDataSO.mazeData[i].baseRingGameobject, BaseRingParentTransform);
                 for (int j = 0; j < totalLoops; j++)
                 {
                     if (_listOfIndexesOfNonSpawningParts.ToList().FindIndex(value => value == j) != -1) continue;
@@ -64,7 +70,7 @@ namespace BalancePuzzle.Generator
             {
                 int totalLoops = Mathf.CeilToInt(360 / MazeDataSO.mazeData[i].ringAngleOffset);
                 GameObject mazeRingsParent = new($"MazeRingsParent {i}");
-                mazeRingsParent.transform.SetParent(mazeRingParentTransform);
+                mazeRingsParent.transform.SetParent(MazeRingParentTransform);
                 mazeRingsParent.transform.localScale = Vector3.one;
                 int howManyToDestroy = MazeLevelDataSO.mazeData[i].howManyToDestory;
                 _listOfIndexesOfNonSpawningParts = SelectRingGapAndBlockIndexes(totalLoops, howManyToDestroy, out _listOfIndexesOfBlocksToBeGenerated);
@@ -75,6 +81,7 @@ namespace BalancePuzzle.Generator
                     blocks = _listOfIndexesOfBlocksToBeGenerated
                 };
 
+                Instantiate(MazeDataSO.mazeData[i].baseRingGameobject, BaseRingParentTransform);
                 for (int j = 0; j < totalLoops; j++)
                 {
                     if (_listOfIndexesOfNonSpawningParts.ToList().FindIndex(value => value == j) != -1) continue;
@@ -119,8 +126,7 @@ namespace BalancePuzzle.Generator
         private void DestroyPreviousRingAndGenerateRing()
         {
             Random.InitState(MazeLevelDataSO.levelSeed);
-            DestroyMazeRingParents();
-            //SpwanRing();
+            DestroyIfRingAlreadyExist();
             LoadRing();
         }
 
@@ -137,11 +143,10 @@ namespace BalancePuzzle.Generator
             Instantiate(MazeDataSO.block, center, Quaternion.identity, ringTransform);
         }
 
-        private void DestroyMazeRingParents()
+        private void DestroyIfRingAlreadyExist()
         {
-            foreach (Transform mazeParentTransform in mazeRingParentTransform) Destroy(mazeParentTransform.gameObject);
+            foreach (Transform mazeParentTransform in MazeRingParentTransform) Destroy(mazeParentTransform.gameObject);
+            foreach (Transform baseRingTransform in BaseRingParentTransform) Destroy(baseRingTransform.gameObject);
         }
-
-        public Transform GetMazeRingParentTransform() => mazeRingParentTransform;
     }
 }

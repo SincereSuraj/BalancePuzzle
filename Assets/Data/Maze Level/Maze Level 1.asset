@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a2713cab395b1747af085b5cd5099f1, type: 3}
   m_Name: Maze Level 1
   m_EditorClassIdentifier: 
-  levelSeed: 0
+  levelSeed: 2521
   mazeData:
-  - howManyToDestory: 0
-  - howManyToDestory: 2
   - howManyToDestory: 1
-  - howManyToDestory: 2
+    howManyBlocks: 0
   - howManyToDestory: 1
-  - howManyToDestory: 2
+    howManyBlocks: 0
   - howManyToDestory: 1
-  block: {fileID: 0}
+    howManyBlocks: 0
+  - howManyToDestory: 1
+    howManyBlocks: 0
