@@ -73,7 +73,7 @@ public class UIHandler : MonoBehaviour
     {
         levelController.ChangeJoyStickState(state);
         gyroButtonObject.SetActive(state);
-        if (state) joyStickRect.position = new Vector3(555, 350, 0);
+        if (state) joyStickRect.position = new Vector3(Screen.width * 0.5f, 350, 0);
         joyStickButtonObject.SetActive(!state);
 #if !UNITY_EDITOR
         if (state)
