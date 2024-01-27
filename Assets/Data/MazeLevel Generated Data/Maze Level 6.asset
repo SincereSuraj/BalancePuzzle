@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1d9686a5e5ebc8408ccaf99272ea886, type: 3}
+  m_Name: Maze Level 6
+  m_EditorClassIdentifier: 
+  levelJsonString: "{\n    \"rings\": [\n        {\n            \"gaps\": [\n               
+    4\n            ],\n            \"blocks\": [\n                1\n           
+    ]\n        },\n        {\n            \"gaps\": [\n                4,\n               
+    15\n            ],\n            \"blocks\": [\n                1,\n               
+    12\n            ]\n        },\n        {\n            \"gaps\": [\n               
+    22\n            ],\n            \"blocks\": [\n                15\n           
+    ]\n        },\n        {\n            \"gaps\": [\n                16\n           
+    ],\n            \"blocks\": [\n                9,\n                25,\n               
+    36\n            ]\n        },\n        {\n            \"gaps\": [\n               
+    15,\n                33,\n                48\n            ],\n            \"blocks\":
+    [\n                10,\n                32\n            ]\n        },\n       
+    {\n            \"gaps\": [\n                11,\n                24,\n               
+    36,\n                54\n            ],\n            \"blocks\": [\n               
+    7,\n                29,\n                30,\n                59\n           
+    ]\n        },\n        {\n            \"gaps\": [],\n            \"blocks\":
+    []\n        }\n    ]\n}"
