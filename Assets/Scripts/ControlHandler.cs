@@ -3,13 +3,15 @@ using UnityEngine;
 public class ControlHandler : MonoBehaviour
 {
     public InputHandlingSystem inputs;
-
+    public GameObject[] pinBalls;
     public float rotationRate = 20, maxTilt = 10;
+    
+    [Range(0,1)]public float cameraTiltFactor = 0.3f;
+    public Transform cameraTransform;
 
     private bool joyStickState = false;         //To toggle between Gyro and joystick
     private Vector3 additiveInput, applyRotation = Vector3.zero;
     public void ChangeJoyStickState(bool newState)=> joyStickState = newState;
-
     private void Awake()
     {
         inputs = new InputHandlingSystem();
@@ -17,6 +19,16 @@ public class ControlHandler : MonoBehaviour
     private void Start()
     {
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
+        EstablishBallConfiguration();
+    }
+
+    private void EstablishBallConfiguration()
+    {
+        for (int i = GameManager.Instance.LevelBallCount; i < pinBalls.Length; i++)
+        {
+            Destroy(pinBalls[i]);
+        }
+        pinBalls = new GameObject[0];
     }
     private void Update()
     {
@@ -48,8 +60,9 @@ public class ControlHandler : MonoBehaviour
             Mathf.Lerp(applyRotation.z, maxTilt * additiveInput.z, Time.fixedDeltaTime * rotationRate));
     }
     private void ApplyRotation()
-    { 
+    {
         transform.rotation = Quaternion.Euler(applyRotation);
+        cameraTransform.rotation = Quaternion.Euler(-cameraTiltFactor * applyRotation);
     }
     private void OnEnable()
     {
