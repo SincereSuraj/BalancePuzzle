@@ -24,7 +24,7 @@ public class ControlHandler : MonoBehaviour
 
     private void EstablishBallConfiguration()
     {
-        for (int i = GameManager.Instance.LevelBallCount; i < pinBalls.Length; i++)
+        for (int i = GameManager.Instance.Level; i < pinBalls.Length; i++)
         {
             Destroy(pinBalls[i]);
         }
