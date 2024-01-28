@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9303ca050b5b8bb4f8f07702934c22c5, type: 3}
+  m_Name: Maze Data
+  m_EditorClassIdentifier: 
+  mazeData:
+  - ringGameobject: {fileID: 3791733870609014033, guid: eee3b45414742954e863ceb3d2604fd7,
+      type: 3}
+    baseRingGameobject: {fileID: 63759936000326994, guid: ee8aba94db12a70489f64e93d06bc2db,
+      type: 3}
+    ringAngleOffset: 60
+  - ringGameobject: {fileID: 4408159481876133116, guid: fd4c9ec73c1b1a042b65b17f7c87f3ca,
+      type: 3}
+    baseRingGameobject: {fileID: 2804630506049919450, guid: 6595470f78e293940a01a552f5069235,
+      type: 3}
+    ringAngleOffset: 22.5
+  - ringGameobject: {fileID: 6055670645107964227, guid: 41baae0a39894b34cbbc36a4fb66c9db,
+      type: 3}
+    baseRingGameobject: {fileID: 3273012976761560375, guid: 1aeef1057e3e11e42b536be4c9c3618b,
+      type: 3}
+    ringAngleOffset: 11
+  - ringGameobject: {fileID: 8700587155181339298, guid: 6e653ca7289572d41a7d1e1920076f4f,
+      type: 3}
+    baseRingGameobject: {fileID: 6328152322108038573, guid: 6a3067d7ac76b80499f64ffba23c02a3,
+      type: 3}
+    ringAngleOffset: 8.8
+  - ringGameobject: {fileID: 4120956538953099808, guid: e8eca6db8ecc2384b9235c135dc59ea9,
+      type: 3}
+    baseRingGameobject: {fileID: 6760935165224994902, guid: 0b70c6a0e4ad0fb4b95f89bbb7213029,
+      type: 3}
+    ringAngleOffset: 7.1
+  - ringGameobject: {fileID: 2922870489726379220, guid: b8d7a84867ea18c4fb3e40eea3f6348a,
+      type: 3}
+    baseRingGameobject: {fileID: 7322840269351224083, guid: c6b695e8f178e074e8e58767941eb225,
+      type: 3}
+    ringAngleOffset: 5.8
+  - ringGameobject: {fileID: 2510886008162276890, guid: 7f4b62bd8bc0d8f41b7d674606c8df09,
+      type: 3}
+    baseRingGameobject: {fileID: 6764426291074115945, guid: 10e191cee1f061f4b83c19c31e5443e0,
+      type: 3}
+    ringAngleOffset: 4.7
+  block: {fileID: 5330982375914137832, guid: 3f6cde32b461f014f96c674d57ffe82f, type: 3}

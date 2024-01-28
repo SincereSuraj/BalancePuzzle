@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace BalancePuzzle.Generator
@@ -7,7 +7,7 @@ namespace BalancePuzzle.Generator
     public class MazeData
     {
         public GameObject ringGameobject;
+        public GameObject baseRingGameobject;
         public float ringAngleOffset;
-        public int howManyToDestory;
     }
 }
