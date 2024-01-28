@@ -31480,10 +31480,18 @@ MonoBehaviour:
     type: 2}
   <MazeLevelDataSO>k__BackingField: {fileID: 11400000, guid: 3622d4819d308204987f2c5865d8e26b,
     type: 2}
-  <MazeLevelJsonString>k__BackingField: {fileID: 11400000, guid: 6fb483ab6f2e4ce4f9875fed489eec31,
-    type: 2}
+  <MazeLevelJsonString>k__BackingField:
+  - {fileID: 11400000, guid: 01fdbc7e8cb6b5246b0c49d22da25062, type: 2}
+  - {fileID: 11400000, guid: 9453c7839e2a57b4db9642e188782ba4, type: 2}
+  - {fileID: 11400000, guid: a9d0ec5f1f98550448a87cd1e87c8370, type: 2}
+  - {fileID: 11400000, guid: 54dc8fc0345bc174c8c574cb95de35bc, type: 2}
+  - {fileID: 11400000, guid: c9af8f9b59b049f4ab6dc34ca3e7b482, type: 2}
+  - {fileID: 11400000, guid: 6fb483ab6f2e4ce4f9875fed489eec31, type: 2}
   <MazeRingParentTransform>k__BackingField: {fileID: 710126486367015420}
   <BaseRingParentTransform>k__BackingField: {fileID: 8803354233710864623}
+  isTestingLevel: 1
+  testLevel: 1
+  spawnBallPositionOffset: 0
 --- !u!4 &8349211816720911055
 Transform:
   m_ObjectHideFlags: 0
