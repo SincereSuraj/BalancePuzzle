@@ -26,7 +26,7 @@ namespace BalancePuzzle.Generator
         [Range(1, 6)]
         private int testLevel;
 
-        public float SpawnBallPositionOffset { get; private set; }
+        public static event System.Action<float> OnSpawnBall;
 
         public MazeLevel MazeLevelData { get; private set; }
 
@@ -71,7 +71,8 @@ namespace BalancePuzzle.Generator
                 }
             }
 
-            SpawnBallPositionOffset = 0.765f + ((mazeLevelData.rings.Length - 2) * .73f);
+            float spawnBallPositionOffset = 0.765f + ((mazeLevelData.rings.Length - 2) * .73f);
+            OnSpawnBall?.Invoke(spawnBallPositionOffset);
         }
 
         private void SpwanRing()
