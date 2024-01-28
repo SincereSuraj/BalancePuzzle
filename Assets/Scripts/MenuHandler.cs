@@ -8,7 +8,7 @@ public class MenuHandler : MonoBehaviour
 {
 
     public Color selectedColor, defaultColor;
-    public GameObject mainPanel, settingPanel, gameHUD;
+    public GameObject mainPanel, settingPanel,levelPanel, gameHUD;
     public Button[] settingBtns;
     public GameObject[] settingAreas;
     //soundmusic toggle
@@ -50,6 +50,14 @@ public class MenuHandler : MonoBehaviour
     {
         settingPanel.SetActive(false);
         mainPanel.SetActive(true);
+    }
+    public void LevelBtn()
+    {
+        levelPanel.SetActive(true);
+    }
+    public void LevelBackBtn()
+    {
+        levelPanel.SetActive(false);
     }
     public void ToggleSound(bool isOn)
     {
