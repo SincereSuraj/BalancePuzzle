@@ -258,7 +258,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -325,10 +325,10 @@ TextureImporter:
       name: GUI_0
       rect:
         serializedVersion: 2
-        x: 34
-        y: 1608
-        width: 105
-        height: 123
+        x: 25
+        y: 1947
+        width: 72
+        height: 84
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -346,10 +346,10 @@ TextureImporter:
       name: GUI_1
       rect:
         serializedVersion: 2
-        x: 154
-        y: 1622
-        width: 83
-        height: 108
+        x: 108
+        y: 1956
+        width: 58
+        height: 74
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -367,10 +367,10 @@ TextureImporter:
       name: GUI_2
       rect:
         serializedVersion: 2
-        x: 244
-        y: 1625
-        width: 83
-        height: 103
+        x: 172
+        y: 1959
+        width: 56
+        height: 71
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -388,10 +388,10 @@ TextureImporter:
       name: GUI_3
       rect:
         serializedVersion: 2
-        x: 326
-        y: 1622
-        width: 89
-        height: 112
+        x: 228
+        y: 1957
+        width: 61
+        height: 77
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -409,10 +409,10 @@ TextureImporter:
       name: GUI_4
       rect:
         serializedVersion: 2
-        x: 426
-        y: 1520
-        width: 164
-        height: 225
+        x: 298
+        y: 1884
+        width: 115
+        height: 158
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -430,10 +430,10 @@ TextureImporter:
       name: GUI_5
       rect:
         serializedVersion: 2
-        x: 600
-        y: 1520
-        width: 165
-        height: 225
+        x: 420
+        y: 1884
+        width: 115
+        height: 158
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -451,10 +451,10 @@ TextureImporter:
       name: GUI_6
       rect:
         serializedVersion: 2
-        x: 776
-        y: 1520
-        width: 165
-        height: 225
+        x: 543
+        y: 1884
+        width: 115
+        height: 158
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -472,10 +472,10 @@ TextureImporter:
       name: GUI_7
       rect:
         serializedVersion: 2
-        x: 958
-        y: 1541
-        width: 201
-        height: 203
+        x: 671
+        y: 1900
+        width: 140
+        height: 141
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -493,10 +493,10 @@ TextureImporter:
       name: GUI_8
       rect:
         serializedVersion: 2
-        x: 1164
-        y: 1541
-        width: 201
-        height: 203
+        x: 814
+        y: 1900
+        width: 140
+        height: 141
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -514,13 +514,13 @@ TextureImporter:
       name: GUI_9
       rect:
         serializedVersion: 2
-        x: 1374
-        y: 1605
-        width: 410
-        height: 129
+        x: 961
+        y: 1944
+        width: 287
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 70, y: 0, z: 70, w: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -535,13 +535,13 @@ TextureImporter:
       name: GUI_10
       rect:
         serializedVersion: 2
-        x: 1790
-        y: 1605
-        width: 396
-        height: 129
+        x: 1252
+        y: 1944
+        width: 277
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 50, y: 50, z: 50, w: 50}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -556,13 +556,13 @@ TextureImporter:
       name: GUI_11
       rect:
         serializedVersion: 2
-        x: 2192
-        y: 1605
-        width: 397
-        height: 129
+        x: 1534
+        y: 1944
+        width: 277
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 50, y: 50, z: 50, w: 50}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -577,13 +577,13 @@ TextureImporter:
       name: GUI_12
       rect:
         serializedVersion: 2
-        x: 2603
-        y: 1673
-        width: 256
-        height: 61
+        x: 1821
+        y: 1991
+        width: 179
+        height: 43
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 30, y: 20, z: 30, w: 20}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -598,13 +598,13 @@ TextureImporter:
       name: GUI_13
       rect:
         serializedVersion: 2
-        x: 2603
-        y: 1605
-        width: 256
-        height: 62
+        x: 1821
+        y: 1944
+        width: 179
+        height: 43
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 30, y: 20, z: 30, w: 20}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -619,10 +619,10 @@ TextureImporter:
       name: GUI_14
       rect:
         serializedVersion: 2
-        x: 81
-        y: 1520
-        width: 59
-        height: 58
+        x: 57
+        y: 1884
+        width: 41
+        height: 41
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -640,10 +640,10 @@ TextureImporter:
       name: GUI_15
       rect:
         serializedVersion: 2
-        x: 142
-        y: 1520
-        width: 58
-        height: 58
+        x: 99
+        y: 1884
+        width: 41
+        height: 41
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -661,10 +661,10 @@ TextureImporter:
       name: GUI_16
       rect:
         serializedVersion: 2
-        x: 1431
-        y: 1512
-        width: 283
-        height: 55
+        x: 1001
+        y: 1879
+        width: 198
+        height: 37
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -682,13 +682,13 @@ TextureImporter:
       name: GUI_17
       rect:
         serializedVersion: 2
-        x: 1790
-        y: 1461
-        width: 396
-        height: 139
+        x: 1252
+        y: 1844
+        width: 277
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 50, z: 0, w: 50}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -703,13 +703,13 @@ TextureImporter:
       name: GUI_18
       rect:
         serializedVersion: 2
-        x: 2192
-        y: 1461
-        width: 397
-        height: 139
+        x: 1534
+        y: 1844
+        width: 277
+        height: 96
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 50, z: 0, w: 50}
+      border: {x: 0, y: 36, z: 0, w: 35}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -724,13 +724,13 @@ TextureImporter:
       name: GUI_19
       rect:
         serializedVersion: 2
-        x: 2599
-        y: 1544
-        width: 286
-        height: 40
+        x: 1821
+        y: 1900
+        width: 212
+        height: 29
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 40, y: 0, z: 40, w: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -745,10 +745,10 @@ TextureImporter:
       name: GUI_20
       rect:
         serializedVersion: 2
-        x: 50
-        y: 1334
-        width: 183
-        height: 163
+        x: 35
+        y: 1754
+        width: 128
+        height: 114
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -766,10 +766,10 @@ TextureImporter:
       name: GUI_21
       rect:
         serializedVersion: 2
-        x: 273
-        y: 1324
-        width: 180
-        height: 183
+        x: 191
+        y: 1747
+        width: 126
+        height: 128
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -787,10 +787,10 @@ TextureImporter:
       name: GUI_22
       rect:
         serializedVersion: 2
-        x: 480
-        y: 1319
-        width: 191
-        height: 193
+        x: 337
+        y: 1745
+        width: 132
+        height: 134
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -808,13 +808,13 @@ TextureImporter:
       name: GUI_23
       rect:
         serializedVersion: 2
-        x: 2599
-        y: 1481
-        width: 312
-        height: 51
+        x: 1818
+        y: 1858
+        width: 218
+        height: 35
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 40, y: 0, z: 40, w: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -829,10 +829,10 @@ TextureImporter:
       name: GUI_24
       rect:
         serializedVersion: 2
-        x: 49
-        y: 1124
-        width: 185
-        height: 185
+        x: 35
+        y: 1607
+        width: 129
+        height: 129
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -850,10 +850,10 @@ TextureImporter:
       name: GUI_25
       rect:
         serializedVersion: 2
-        x: 273
-        y: 1124
-        width: 186
-        height: 185
+        x: 191
+        y: 1607
+        width: 130
+        height: 129
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -871,10 +871,10 @@ TextureImporter:
       name: GUI_26
       rect:
         serializedVersion: 2
-        x: 495
-        y: 1124
-        width: 153
-        height: 177
+        x: 346
+        y: 1607
+        width: 107
+        height: 124
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -892,10 +892,10 @@ TextureImporter:
       name: GUI_27
       rect:
         serializedVersion: 2
-        x: 748
-        y: 529
-        width: 1395
-        height: 926
+        x: 524
+        y: 1192
+        width: 975
+        height: 646
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -913,13 +913,13 @@ TextureImporter:
       name: GUI_28
       rect:
         serializedVersion: 2
-        x: 2166
-        y: 660
-        width: 616
-        height: 798
+        x: 1515
+        y: 1284
+        width: 431
+        height: 557
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 70, y: 70, z: 70, w: 70}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -934,10 +934,10 @@ TextureImporter:
       name: GUI_29
       rect:
         serializedVersion: 2
-        x: 67
-        y: 989
-        width: 106
-        height: 83
+        x: 47
+        y: 1514
+        width: 74
+        height: 57
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -955,10 +955,10 @@ TextureImporter:
       name: GUI_30
       rect:
         serializedVersion: 2
-        x: 232
-        y: 983
-        width: 98
-        height: 101
+        x: 162
+        y: 1510
+        width: 69
+        height: 69
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -976,10 +976,10 @@ TextureImporter:
       name: GUI_31
       rect:
         serializedVersion: 2
-        x: 397
-        y: 983
-        width: 106
-        height: 106
+        x: 278
+        y: 1510
+        width: 74
+        height: 73
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -997,10 +997,10 @@ TextureImporter:
       name: GUI_32
       rect:
         serializedVersion: 2
-        x: 558
-        y: 989
-        width: 134
-        height: 95
+        x: 390
+        y: 1513
+        width: 94
+        height: 66
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1018,10 +1018,10 @@ TextureImporter:
       name: GUI_33
       rect:
         serializedVersion: 2
-        x: 84
-        y: 833
-        width: 72
-        height: 118
+        x: 59
+        y: 1405
+        width: 50
+        height: 81
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1039,10 +1039,10 @@ TextureImporter:
       name: GUI_34
       rect:
         serializedVersion: 2
-        x: 239
-        y: 835
-        width: 84
-        height: 118
+        x: 167
+        y: 1406
+        width: 59
+        height: 82
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1060,10 +1060,10 @@ TextureImporter:
       name: GUI_35
       rect:
         serializedVersion: 2
-        x: 387
-        y: 838
-        width: 128
-        height: 113
+        x: 271
+        y: 1407
+        width: 88
+        height: 79
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1081,10 +1081,10 @@ TextureImporter:
       name: GUI_36
       rect:
         serializedVersion: 2
-        x: 569
-        y: 843
-        width: 114
-        height: 100
+        x: 396
+        y: 1409
+        width: 81
+        height: 75
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1102,10 +1102,10 @@ TextureImporter:
       name: GUI_42
       rect:
         serializedVersion: 2
-        x: 93
-        y: 672
-        width: 54
-        height: 129
+        x: 65
+        y: 1292
+        width: 38
+        height: 90
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1123,10 +1123,10 @@ TextureImporter:
       name: GUI_43
       rect:
         serializedVersion: 2
-        x: 213
-        y: 668
-        width: 136
-        height: 135
+        x: 149
+        y: 1289
+        width: 95
+        height: 95
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1144,10 +1144,10 @@ TextureImporter:
       name: GUI_44
       rect:
         serializedVersion: 2
-        x: 389
-        y: 683
-        width: 124
-        height: 115
+        x: 273
+        y: 1299
+        width: 86
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1165,10 +1165,10 @@ TextureImporter:
       name: GUI_45
       rect:
         serializedVersion: 2
-        x: 562
-        y: 685
-        width: 126
-        height: 121
+        x: 393
+        y: 1300
+        width: 88
+        height: 86
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1186,10 +1186,10 @@ TextureImporter:
       name: GUI_46
       rect:
         serializedVersion: 2
-        x: 81
-        y: 530
-        width: 79
-        height: 108
+        x: 57
+        y: 1192
+        width: 55
+        height: 76
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1207,10 +1207,10 @@ TextureImporter:
       name: GUI_47
       rect:
         serializedVersion: 2
-        x: 232
-        y: 520
-        width: 98
-        height: 118
+        x: 162
+        y: 1185
+        width: 69
+        height: 82
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1228,10 +1228,10 @@ TextureImporter:
       name: GUI_48
       rect:
         serializedVersion: 2
-        x: 389
-        y: 530
-        width: 124
-        height: 102
+        x: 273
+        y: 1192
+        width: 47
+        height: 67
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1249,10 +1249,10 @@ TextureImporter:
       name: GUI_51
       rect:
         serializedVersion: 2
-        x: 562
-        y: 522
-        width: 126
-        height: 116
+        x: 393
+        y: 1187
+        width: 88
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1270,13 +1270,13 @@ TextureImporter:
       name: GUI_52
       rect:
         serializedVersion: 2
-        x: 2163
-        y: 385
-        width: 270
-        height: 270
+        x: 1513
+        y: 1091
+        width: 188
+        height: 188
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 80, y: 80, z: 80, w: 80}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1291,13 +1291,13 @@ TextureImporter:
       name: GUI_53
       rect:
         serializedVersion: 2
-        x: 2456
-        y: 385
-        width: 269
-        height: 270
+        x: 1718
+        y: 1091
+        width: 188
+        height: 188
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 80, y: 80, z: 80, w: 80}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1312,10 +1312,10 @@ TextureImporter:
       name: GUI_54
       rect:
         serializedVersion: 2
-        x: 74
-        y: 359
-        width: 92
-        height: 117
+        x: 52
+        y: 1073
+        width: 64
+        height: 81
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1333,10 +1333,10 @@ TextureImporter:
       name: GUI_55
       rect:
         serializedVersion: 2
-        x: 217
-        y: 369
-        width: 128
-        height: 116
+        x: 152
+        y: 1132
+        width: 4
+        height: 8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1354,10 +1354,10 @@ TextureImporter:
       name: GUI_56
       rect:
         serializedVersion: 2
-        x: 380
-        y: 367
-        width: 140
-        height: 103
+        x: 157
+        y: 1080
+        width: 84
+        height: 81
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1375,10 +1375,10 @@ TextureImporter:
       name: GUI_57
       rect:
         serializedVersion: 2
-        x: 588
-        y: 360
-        width: 75
-        height: 117
+        x: 266
+        y: 1079
+        width: 98
+        height: 71
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1396,10 +1396,10 @@ TextureImporter:
       name: GUI_58
       rect:
         serializedVersion: 2
-        x: 782
-        y: 162
-        width: 1292
-        height: 335
+        x: 411
+        y: 1073
+        width: 53
+        height: 82
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1417,10 +1417,10 @@ TextureImporter:
       name: GUI_59
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 184
-        width: 673
-        height: 195
+        x: 547
+        y: 935
+        width: 904
+        height: 234
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1438,10 +1438,10 @@ TextureImporter:
       name: GUI_60
       rect:
         serializedVersion: 2
-        x: 63
-        y: 222
-        width: 116
-        height: 117
+        x: 152
+        y: 1100
+        width: 4
+        height: 8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1459,10 +1459,10 @@ TextureImporter:
       name: GUI_61
       rect:
         serializedVersion: 2
-        x: 230
-        y: 249
-        width: 102
-        height: 51
+        x: 45
+        y: 976
+        width: 79
+        height: 82
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1480,10 +1480,10 @@ TextureImporter:
       name: GUI_62
       rect:
         serializedVersion: 2
-        x: 392
-        y: 226
-        width: 117
-        height: 111
+        x: 161
+        y: 995
+        width: 70
+        height: 36
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1501,10 +1501,10 @@ TextureImporter:
       name: GUI_63
       rect:
         serializedVersion: 2
-        x: 565
-        y: 224
-        width: 120
-        height: 98
+        x: 275
+        y: 980
+        width: 81
+        height: 77
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1522,10 +1522,10 @@ TextureImporter:
       name: GUI_64
       rect:
         serializedVersion: 2
-        x: 99
-        y: 84
-        width: 44
-        height: 108
+        x: 396
+        y: 979
+        width: 83
+        height: 67
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1543,10 +1543,10 @@ TextureImporter:
       name: GUI_65
       rect:
         serializedVersion: 2
-        x: 219
-        y: 74
-        width: 124
-        height: 128
+        x: 1506
+        y: 951
+        width: 470
+        height: 135
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1564,10 +1564,10 @@ TextureImporter:
       name: GUI_66
       rect:
         serializedVersion: 2
-        x: 396
-        y: 74
-        width: 110
-        height: 103
+        x: 69
+        y: 880
+        width: 31
+        height: 75
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1585,10 +1585,10 @@ TextureImporter:
       name: GUI_67
       rect:
         serializedVersion: 2
-        x: 573
-        y: 76
-        width: 105
-        height: 104
+        x: 153
+        y: 874
+        width: 86
+        height: 89
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1606,19 +1606,103 @@ TextureImporter:
       name: GUI_68
       rect:
         serializedVersion: 2
-        x: 2152
-        y: 14
-        width: 673
-        height: 165
+        x: 278
+        y: 874
+        width: 75
+        height: 71
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 200, y: 0, z: 200, w: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
       spriteID: a9305410000000000800000000000000
       internalID: 21300122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GUI_49
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 1207
+        width: 20
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ec5cfdd35021ee40b547107df5265dd
+      internalID: 798746974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GUI_50
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 1196
+        width: 26
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1211af33cd68a6f438afab9adc43fb8d
+      internalID: 1525481963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GUI_69
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 875
+        width: 73
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8f2bdead3920864fa191d9ecd02858b
+      internalID: 1890318963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GUI_70
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 832
+        width: 469
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44edb759d6090fa48a3b3273d0f7b574
+      internalID: 897807364
       vertices: []
       indices: 
       edges: []
@@ -1665,7 +1749,12 @@ TextureImporter:
       GUI_34: 21300068
       GUI_35: 21300070
       GUI_36: 21300072
+      GUI_37: 732855863
+      GUI_38: 1640650845
+      GUI_39: 319732018
       GUI_4: 21300008
+      GUI_40: 803433088
+      GUI_41: -1924641554
       GUI_42: 21300074
       GUI_43: 21300076
       GUI_44: 21300078
@@ -1673,7 +1762,9 @@ TextureImporter:
       GUI_46: 21300082
       GUI_47: 21300084
       GUI_48: 21300086
+      GUI_49: 798746974
       GUI_5: 21300010
+      GUI_50: 1525481963
       GUI_51: 21300088
       GUI_52: 21300090
       GUI_53: 21300092
@@ -1693,7 +1784,9 @@ TextureImporter:
       GUI_66: 21300118
       GUI_67: 21300120
       GUI_68: 21300122
+      GUI_69: 1890318963
       GUI_7: 21300014
+      GUI_70: 897807364
       GUI_8: 21300016
       GUI_9: 21300018
   mipmapLimitGroupName: 
