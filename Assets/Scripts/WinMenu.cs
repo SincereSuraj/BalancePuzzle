@@ -28,7 +28,7 @@ public class WinMenu : MonoBehaviour
         {
             stars[i].sprite = onStar;
         }
-        for (;i < 5; i++)
+        for (;i < stars.Length; i++)
         {
             stars[i].sprite = offStar;
         }
