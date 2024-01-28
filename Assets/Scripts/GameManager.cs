@@ -1,28 +1,39 @@
-
 using Helpers;
-using UnityEngine.Events;
+using System;
 using UnityEngine.SceneManagement;
 
 public class GameManager : Singleton<GameManager>
 {
-    public UnityEvent<int> StartLevel = new UnityEvent<int>();
-    public UnityEvent LevelComplete = new UnityEvent();
-    public int LevelBallCount { get; private set; } = 1;
+    public SceneField gameScene;
+
+    public Action<int> OnLevelComplete;
+    public Action<int> OnStartLevel;
+
+
+    public int Level { get; private set; } = 1;
     private void Start()
     {
-        StartLevel.AddListener(RestartMore);
+        SceneManager.sceneLoaded += SceneManager_sceneLoaded;
+        OnLevelComplete += StartNextLevel;
     }
-    private void RestartMore(int ballCount)
+
+    private void SceneManager_sceneLoaded(Scene scene, LoadSceneMode sceneMode)
     {
-        LevelBallCount = ballCount;
+        if (scene.name.Equals(gameScene.SceneName)) OnStartLevel?.Invoke(Level);
+    }
+
+    private void StartNextLevel(int completedLevel)
+    {
+        Level = ++completedLevel;
         LoadSceneWithConfig();
     }
     private void LoadSceneWithConfig()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(gameScene);
     }
     private void OnDestroy()
     {
-        StartLevel.RemoveAllListeners();
+        SceneManager.sceneLoaded -= SceneManager_sceneLoaded;
+        OnLevelComplete -= StartNextLevel;
     }
 }

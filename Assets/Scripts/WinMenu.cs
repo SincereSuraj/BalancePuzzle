@@ -10,18 +10,14 @@ public class WinMenu : MonoBehaviour
     public TextMeshProUGUI ballCountText;
     public Image[] stars;
 
-    private int ballCount = 1;
+    private int ballCount = 1, currentLevel = 1;
 
-    private void EnableWinMenu()
-    {
-        gameObject.SetActive(true);
-    }
     private void OnEnable()
     {
         MenuPanel.SetActive(true);
 
         if(GameManager.Instance) 
-            ballCount = GameManager.Instance.LevelBallCount;
+            currentLevel = GameManager.Instance.Level;
 
         int i;
         for (i = 0; i < ballCount; i++)
@@ -32,30 +28,29 @@ public class WinMenu : MonoBehaviour
         {
             stars[i].sprite = offStar;
         }
-        ballCountPicker.value = ballCount;
-        ballCountText.text = ballCount.ToString();
+        //ballCountPicker.value = ballCount;
+        //ballCountText.text = ballCount.ToString();
     }
     private void Start()
     {
-        GameManager.Instance.LevelComplete.AddListener(EnableWinMenu);
-        ballCountPicker.onValueChanged.AddListener(OnSliderValueUpdate);
+        //ballCountPicker.onValueChanged.AddListener(OnSliderValueUpdate);
         gameObject.SetActive(false);
     }
     public void PlayLevel()
     {
-        GameManager.Instance.StartLevel?.Invoke(ballCount);
+        GameManager.Instance.OnLevelComplete?.Invoke(currentLevel);
     }
-    public void OnSliderValueUpdate(float value)
-    {
-        ballCount = (int)value;
-        ballCountText.text = value.ToString("f0");
-    }
+    //public void OnSliderValueUpdate(float value)
+    //{
+    //    ballCount = (int)value;
+    //    ballCountText.text = value.ToString("f0");
+    //}
     private void OnDisable()
     {
         MenuPanel.SetActive(false);
     }
     private void OnDestroy()
     {
-        ballCountPicker.onValueChanged.RemoveListener(OnSliderValueUpdate);
+        //    ballCountPicker.onValueChanged.RemoveListener(OnSliderValueUpdate);
     }
 }

@@ -5,7 +5,7 @@ public class WinStateTrigger : MonoBehaviour
 {
     [SerializeField] private float radiusOfWinSpace = 0.3f;
     [SerializeField] private LayerMask collidingLayer;
-
+    [SerializeField] private GameObject winMenu;
 
     private int activeBallCount = 1;
     private GameManager gameManager;
@@ -13,11 +13,10 @@ public class WinStateTrigger : MonoBehaviour
     void Start()
     {
         gameManager = GameManager.Instance;
-        activeBallCount = gameManager.LevelBallCount;
+        activeBallCount = gameManager.Level;
     }
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Trigger Enter in WinState Trigger");
         if(counterCoroutine == null)
         {
             counterCoroutine = StartCoroutine(CountScoredBalls());
@@ -27,10 +26,10 @@ public class WinStateTrigger : MonoBehaviour
     {
         yield return new WaitForSeconds(0.2f);
         int pottedCount = Physics.OverlapSphere(transform.position, radiusOfWinSpace, collidingLayer).Length;
-        Debug.Log("Counting Potted Balls : "+ pottedCount + activeBallCount);
         if (pottedCount == activeBallCount)
         {
-            gameManager.LevelComplete?.Invoke();
+            winMenu.SetActive(true);
+            //gameManager.OnLevelComplete?.Invoke();
         }
         counterCoroutine = null;
     }
