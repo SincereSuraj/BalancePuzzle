@@ -11,7 +11,7 @@ namespace BalancePuzzle.Generator
         [field: SerializeField]
         public MazeLevelDataSO MazeLevelDataSO { get; private set; }
         [field: SerializeField]
-        public MazeJsonString MazeLevelJsonString { get; private set; }
+        public MazeJsonString[] MazeLevelJsonString { get; private set; }
         [field: SerializeField]
         public Transform MazeRingParentTransform {get; private set; }
         [field: SerializeField]
@@ -20,16 +20,31 @@ namespace BalancePuzzle.Generator
         private int[] _listOfIndexesOfNonSpawningParts;
         private int[] _listOfIndexesOfBlocksToBeGenerated;
 
+        [SerializeField]
+        private bool isTestingLevel;
+        [SerializeField]
+        [Range(1, 6)]
+        private int testLevel;
+
+        public float SpawnBallPositionOffset { get; private set; }
+
         public MazeLevel MazeLevelData { get; private set; }
+
+        private void Awake()
+        {
+            if(GameManager.Instance)
+                GameManager.Instance.OnStartLevel += DestroyPreviousRingAndGenerateRing;
+        }
 
         private void Start()
         {
-            DestroyPreviousRingAndGenerateRing();  
+            if (!isTestingLevel) return;
+            DestroyPreviousRingAndGenerateRing(testLevel);
         }
 
-        private void LoadRing()
+        private void LoadRing(int level)
         {
-            MazeLevel mazeLevelData = JsonUtility.FromJson<MazeLevel>(MazeLevelJsonString.levelJsonString);
+            MazeLevel mazeLevelData = JsonUtility.FromJson<MazeLevel>(MazeLevelJsonString[level].levelJsonString);
 
             for (int i = 0; i < mazeLevelData.rings.Length; i++)
             {
@@ -55,6 +70,8 @@ namespace BalancePuzzle.Generator
                     mazeRing.transform.rotation = Quaternion.Euler(0, j * MazeDataSO.mazeData[i].ringAngleOffset, 0);
                 }
             }
+
+            SpawnBallPositionOffset = 0.765f + ((mazeLevelData.rings.Length - 2) * .73f);
         }
 
         private void SpwanRing()
@@ -121,11 +138,11 @@ namespace BalancePuzzle.Generator
             return ringPartsToNotSpawn;
         }
 
-        private void DestroyPreviousRingAndGenerateRing()
+        private void DestroyPreviousRingAndGenerateRing(int level)
         {
             Random.InitState(MazeLevelDataSO.levelSeed);
             DestroyIfRingAlreadyExist();
-            LoadRing();
+            LoadRing(level - 1);
         }
 
         public void GenerateRing(int seed)
@@ -145,6 +162,12 @@ namespace BalancePuzzle.Generator
         {
             foreach (Transform mazeParentTransform in MazeRingParentTransform) Destroy(mazeParentTransform.gameObject);
             foreach (Transform baseRingTransform in BaseRingParentTransform) Destroy(baseRingTransform.gameObject);
+        }
+
+        private void OnDestroy()
+        {
+            if (GameManager.Instance)
+                GameManager.Instance.OnStartLevel -= DestroyPreviousRingAndGenerateRing;
         }
     }
 }
