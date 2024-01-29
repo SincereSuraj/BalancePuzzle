@@ -10,18 +10,32 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 public class UIHandler : MonoBehaviour
 {
     public Button gyroButton, joyStickButton;
-    public ControlHandler levelController;
+    //public ControlHandler levelController;
+
     public RectTransform joyStickRect;
 
     private GameObject gyroButtonObject, joyStickButtonObject;
 
     private bool joyStick_GyroButton = false;
 
+    private InputHandlingSystem touchInput;
+    private void Awake()
+    {
+        touchInput = new InputHandlingSystem();
+    }
+    private void OnEnable()
+    {
+        touchInput.Enable();
+    }
+    private void OnDisable()
+    {
+        touchInput.Disable();
+    }
     void Start()
     {
         gyroButtonObject = gyroButton.gameObject;
         joyStickButtonObject = joyStickButton.gameObject;
-        levelController.inputs.FindAction("ScreenTouch").performed += SetJoyStickPosition;
+        touchInput.FindAction("ScreenTouch").performed += SetJoyStickPosition;
 #if !UNITY_EDITOR
         InputSystem.EnableDevice(Accelerometer.current);
 #endif
@@ -71,7 +85,7 @@ public class UIHandler : MonoBehaviour
     }
     private void JoyStickEnableHandler(bool state)
     {
-        levelController.ChangeJoyStickState(state);
+        //levelController.ChangeJoyStickState(state);
         gyroButtonObject.SetActive(state);
         if (state) joyStickRect.position = new Vector3(Screen.width * 0.5f, 350, 0);
         joyStickButtonObject.SetActive(!state);
