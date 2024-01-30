@@ -18,7 +18,7 @@ public class GameManager : Singleton<GameManager>
     {
         SceneManager.sceneLoaded += SceneManager_sceneLoaded;
         OnLevelComplete += StartNextLevel;
-        //Level = PlayerPrefs.GetInt("MazeBalancerActiveLevel", 1);
+        Level = PlayerPrefs.GetInt("MazeBalancerActiveLevel", 1);
         LoadSceneWithConfig();
     }
 
@@ -30,7 +30,7 @@ public class GameManager : Singleton<GameManager>
     private void StartNextLevel(int newLevel)           // Pass Level that Needs to be Loaded
     {
         Level = newLevel;
-        //PlayerPrefs.SetInt("MazeBalancerActiveLevel", Level);
+        PlayerPrefs.SetInt("MazeBalancerActiveLevel", Level);
         LoadSceneWithConfig();
     }
     private void LoadSceneWithConfig()

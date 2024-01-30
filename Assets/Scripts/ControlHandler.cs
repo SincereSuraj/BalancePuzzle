@@ -1,5 +1,6 @@
 using BalancePuzzle.Generator;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ControlHandler : MonoBehaviour
 {
@@ -8,15 +9,12 @@ public class ControlHandler : MonoBehaviour
     public float rotationRate = 20, maxTilt = 10;
 
     [Range(0, 1)] public float cameraTiltFactor = 0.3f;
-
-    public bool joyStickState = false;         //To toggle between Gyro and joystick
-
+    [Range(1, 10)] public float TILT_SENSITIVITY = 3f;
     private Transform cameraTransform;
     private Vector3 additiveInput, applyRotation = Vector3.zero;
     private GameObject[] pinBalls;
     private InputHandlingSystem inputs;
 
-    public void ChangeJoyStickState(bool newState) => joyStickState = newState;
     private void Awake()
     {
         MazeGenerator.OnSpawnBall += EstablishBallConfiguration;
@@ -46,13 +44,19 @@ public class ControlHandler : MonoBehaviour
     }
     private void CollectInput()
     {
-        Vector3 acceleroInput = inputs.FindAction("Accelerometer").ReadValue<Vector3>().normalized * 3;
-        acceleroInput = new Vector3(acceleroInput.x, acceleroInput.y, 0);
-
-
-        Vector3 joyInput = inputs.FindAction("JoyStick").ReadValue<Vector2>();
-
-        additiveInput = new Vector3(joyInput.y + acceleroInput.y, 0, -(joyInput.x + acceleroInput.x));
+        Vector3 reading;
+        if (Accelerometer.current.enabled)
+        {
+            Vector3 tiltDir = inputs.FindAction("Accelerometer").ReadValue<Vector3>().normalized;
+            tiltDir.z = 0;
+            float tiltMag = Mathf.Clamp(tiltDir.magnitude * TILT_SENSITIVITY, -1, 1);
+            reading = tiltDir * tiltMag;
+        }
+        else
+        {
+            reading = inputs.FindAction("JoyStick").ReadValue<Vector2>();
+        }
+        additiveInput = new Vector3(reading.y, 0, -reading.x);
     }
     private void CalculateRotation()
     {
