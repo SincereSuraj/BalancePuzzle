@@ -438,7 +438,7 @@ GameObject:
   - component: {fileID: 244728918}
   - component: {fileID: 244728917}
   m_Layer: 5
-  m_Name: GyroText
+  m_Name: TiltText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2412,7 +2412,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5785ffb2b08903459d55ad86618679a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gyroButton: {fileID: 1539680006}
+  tiltButton: {fileID: 1539680006}
   joyStickButton: {fileID: 903822402}
   joyStickRect: {fileID: 1066101959}
 --- !u!114 &991857277
@@ -3257,7 +3257,7 @@ GameObject:
   - component: {fileID: 1539680004}
   - component: {fileID: 1539680006}
   m_Layer: 5
-  m_Name: GyroButton
+  m_Name: TiltButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
