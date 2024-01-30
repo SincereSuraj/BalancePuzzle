@@ -144,7 +144,7 @@ namespace BalancePuzzle.Generator
             Random.InitState(MazeLevelDataSO.levelSeed);
             DestroyIfRingAlreadyExist();
              
-            LoadRing((level % MazeLevelJsonString.Length) - 1);
+            LoadRing((level-1) % MazeLevelJsonString.Length);
         }
 
         public void GenerateRing(int seed)

@@ -6,17 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Menu.unity
-    guid: 331d01befa467064090053b512c06e1a
-  - enabled: 1
-    path: Assets/Scenes/TestLevel.unity
-    guid: 999b7a348eead2e4ebedc0e257626d8c
-  - enabled: 1
-    path: Assets/Scenes/Maze Genrator Test.unity
-    guid: d8c76d0f7ba99bb4691dffd9f3a8fc74
+    path: Assets/Scenes/GameScenes/GameLauncher.unity
+    guid: e08a02deb28835d4893c1eb8aad3f5a5
   - enabled: 1
     path: Assets/Scenes/GameScenes/GameLevel.unity
     guid: d96041654ecb0f548bbf44f7fa165e96
+  - enabled: 0
+    path: Assets/Scenes/Menu.unity
+    guid: 7de3dde66e2b1d64eab38c5bc34fb5ac
+  - enabled: 0
+    path: Assets/Scenes/TestLevel.unity
+    guid: 999b7a348eead2e4ebedc0e257626d8c
+  - enabled: 0
+    path: Assets/Scenes/Maze Genrator Test.unity
+    guid: d8c76d0f7ba99bb4691dffd9f3a8fc74
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 3b1e8de8dac70f547b8b90da49c078b7,
       type: 2}

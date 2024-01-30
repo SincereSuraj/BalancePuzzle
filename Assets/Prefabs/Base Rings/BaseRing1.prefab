@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f167968a0f347ce43841b3db7a5331be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radiusOfWinSpace: 0.36
+  radiusOfWinSpace: 0.3
   collidingLayer:
     serializedVersion: 2
     m_Bits: 2048
@@ -175,5 +175,5 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.36
+  m_Radius: 0.3
   m_Center: {x: 0, y: 0, z: 0}

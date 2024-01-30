@@ -9,14 +9,12 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class UIHandler : MonoBehaviour
 {
-    public Button gyroButton, joyStickButton;
-    //public ControlHandler levelController;
-
+    public Button tiltButton, joyStickButton;
     public RectTransform joyStickRect;
 
-    private GameObject gyroButtonObject, joyStickButtonObject;
+    private GameObject tiltButtonObject, joyStickButtonObject;
 
-    private bool joyStick_GyroButton = false;
+    private bool joyStick_TiltButton = false;
 
     private InputHandlingSystem touchInput;
     private void Awake()
@@ -33,7 +31,7 @@ public class UIHandler : MonoBehaviour
     }
     void Start()
     {
-        gyroButtonObject = gyroButton.gameObject;
+        tiltButtonObject = tiltButton.gameObject;
         joyStickButtonObject = joyStickButton.gameObject;
         touchInput.FindAction("ScreenTouch").performed += SetJoyStickPosition;
 #if !UNITY_EDITOR
@@ -43,7 +41,7 @@ public class UIHandler : MonoBehaviour
     private void SetJoyStickPosition(InputAction.CallbackContext obj)
     {
         TouchState state = obj.ReadValue<TouchState>();
-        if (joyStick_GyroButton)
+        if (joyStick_TiltButton)
         {
             switch (state.phase)
             {
@@ -67,32 +65,32 @@ public class UIHandler : MonoBehaviour
         EventSystem.current.RaycastAll(eventData, results);
         return results.Count > 0;
     }
-    public void GyroButtonPressed()
+    public void TiltButtonPressed()
     {
-        if (joyStick_GyroButton)
+        if (joyStick_TiltButton)
         {
-            joyStick_GyroButton = false;
+            joyStick_TiltButton = false;
             JoyStickEnableHandler(false);
         }
     }
     public void JoyStickButtonPressed()
     {
-        if (!joyStick_GyroButton)
+        if (!joyStick_TiltButton)
         {
-            joyStick_GyroButton = true;
-            JoyStickEnableHandler(joyStick_GyroButton);
+            joyStick_TiltButton = true;
+            JoyStickEnableHandler(joyStick_TiltButton);
         }
     }
     private void JoyStickEnableHandler(bool state)
     {
         //levelController.ChangeJoyStickState(state);
-        gyroButtonObject.SetActive(state);
+        tiltButtonObject.SetActive(state);
         if (state) joyStickRect.position = new Vector3(Screen.width * 0.5f, 350, 0);
         joyStickButtonObject.SetActive(!state);
 #if !UNITY_EDITOR
         if (state)
         {
-            InputSystem.EnableDevice(Accelerometer.current);
+            InputSystem.DisableDevice(Accelerometer.current);
         }
         else
         {
@@ -111,7 +109,7 @@ public class UIHandler : MonoBehaviour
     private void OnDestroy()
     {
 #if !UNITY_EDITOR
-        InputSystem.EnableDevice(Accelerometer.current);
+        InputSystem.DisableDevice(Accelerometer.current);
 #endif
     }
 }

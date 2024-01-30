@@ -8,10 +8,7 @@ public class WinMenu : MonoBehaviour
 {
     public static Action OnWinStateEnter; //Creating event here because this object doesnt destroy on load.
 
-    //public GameObject MenuPanel;
     public Sprite offStar, onStar;
-    //public Slider ballCountPicker;
-    //public TextMeshProUGUI ballCountText;
     public Image[] stars;
 
     public TextMeshProUGUI coinValue, xpValue;
@@ -24,8 +21,6 @@ public class WinMenu : MonoBehaviour
     }
     private void OnEnable()
     {
-        //MenuPanel.SetActive(true);
-
         if (GameManager.Instance)
         {
             currentLevel = GameManager.Instance.Level;
@@ -34,10 +29,7 @@ public class WinMenu : MonoBehaviour
 
         FillStars();
         FillCoinAndXp();
-        //ballCountPicker.value = ballCount;
-        //ballCountText.text = ballCount.ToString();
     }
-
     private void FillStars()
     {
         int i;
@@ -57,7 +49,6 @@ public class WinMenu : MonoBehaviour
     }
     private void Start()
     {
-        //ballCountPicker.onValueChanged.AddListener(OnSliderValueUpdate);
         OnWinStateEnter += WinStateHandler;
         GameManager.Instance.OnStartLevel += (value) => gameObject.SetActive(false);
         gameObject.SetActive(false);
@@ -70,19 +61,9 @@ public class WinMenu : MonoBehaviour
     {
         GameManager.Instance.OnLevelComplete?.Invoke(currentLevel);
     }
-    //public void OnSliderValueUpdate(float value)
-    //{
-    //    ballCount = (int)value;
-    //    ballCountText.text = value.ToString("f0");
-    //}
-    private void OnDisable()
-    {
-        //MenuPanel.SetActive(false);
-    }
     private void OnDestroy()
     {
         OnWinStateEnter -= WinStateHandler;
         GameManager.Instance.OnStartLevel -= (value) => gameObject.SetActive(false);
-        //    ballCountPicker.onValueChanged.RemoveListener(OnSliderValueUpdate);
     }
 }
