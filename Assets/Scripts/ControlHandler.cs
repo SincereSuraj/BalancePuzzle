@@ -44,13 +44,16 @@ public class ControlHandler : MonoBehaviour
     }
     private void CollectInput()
     {
-        Vector3 reading;
-        if (Accelerometer.current.enabled)
+        Vector3 reading = Vector3.zero;
+        if (Application.platform != RuntimePlatform.WindowsPlayer)
         {
-            Vector3 tiltDir = inputs.FindAction("Accelerometer").ReadValue<Vector3>().normalized;
-            tiltDir.z = 0;
-            float tiltMag = Mathf.Clamp(tiltDir.magnitude * TILT_SENSITIVITY, -1, 1);
-            reading = tiltDir * tiltMag;
+            if (Accelerometer.current.enabled)
+            {
+                Vector3 tiltDir = inputs.FindAction("Accelerometer").ReadValue<Vector3>().normalized;
+                tiltDir.z = 0;
+                float tiltMag = Mathf.Clamp(tiltDir.magnitude * TILT_SENSITIVITY, -1, 1);
+                reading = tiltDir * tiltMag;
+            }
         }
         else
         {
