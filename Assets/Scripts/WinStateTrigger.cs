@@ -14,7 +14,11 @@ public class WinStateTrigger : MonoBehaviour
     void Start()
     {
         gameManager = GameManager.Instance;
-        activeBallCount = gameManager.BallCount;
+
+        if(gameManager != null ) 
+        {
+            activeBallCount = gameManager.BallCount;
+        }
     }
     private void OnTriggerEnter(Collider other)
     {
