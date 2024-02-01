@@ -1,5 +1,6 @@
 using BalancePuzzle.Generator;
 using Helpers;
+using System.Drawing;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,15 +11,10 @@ namespace BalancePuzzle.EditorScripts
     public class MazeGeneratorEditor : Editor
     {
         private MazeGenerator _mazeGenerator;
-        private SerializedObject _serializedObject;
-
-        private TextField _randomSeedTextField;
-        private int _randomSeedValue;
 
         private void OnEnable()
         {
             _mazeGenerator = (MazeGenerator)target;
-            _serializedObject = new SerializedObject(_mazeGenerator);
         }
 
         public override VisualElement CreateInspectorGUI()
@@ -27,37 +23,31 @@ namespace BalancePuzzle.EditorScripts
             root.Add(new IMGUIContainer(() => DrawDefaultInspector()));
 
 
-            _randomSeedTextField = new("Seed")
+            Button generateMazeButton = new()
             {
-                isReadOnly = true,
-                value = _randomSeedValue.ToString(),
+                text = "Generate Maze",
+                style =
+                {
+                    marginTop = 50,
+                }
             };
-            _randomSeedTextField.style.marginTop = 50;
-            root.Add(_randomSeedTextField);
+            generateMazeButton.clicked += OnRandomSeedGenerateButtonClicked;
+            root.Add(generateMazeButton);
 
-            Button randomSeedGenerateButton = new()
+            Button saveMazeButton = new()
             {
-                text = "Random Seed And Generate"
+                text = "Save Maze"
             };
-            randomSeedGenerateButton.clicked += OnRandomSeedGenerateButtonClicked;
-            root.Add(randomSeedGenerateButton);
-
-            Button saveSeedButton = new()
-            {
-                text = "Save Seed"
-            };
-            saveSeedButton.clicked += SaveSeed;
-            root.Add(saveSeedButton);
+            saveMazeButton.clicked += SaveSeed;
+            root.Add(saveMazeButton);
 
             return root;
         }
 
         private void OnRandomSeedGenerateButtonClicked()
         {
-            _randomSeedValue = Random.Range(0, 100000);
-            _randomSeedTextField.value = _randomSeedValue.ToString();
             DestroyMazeRingParentsImmidiate();
-            _mazeGenerator.GenerateRing(_randomSeedValue);
+            _mazeGenerator.GenerateRing();
             foreach (Transform mazeRingParent in _mazeGenerator.MazeRingParentTransform)
             {
                 Undo.RegisterCreatedObjectUndo(mazeRingParent.gameObject, "Undo MazeRingParent Object");
@@ -71,7 +61,6 @@ namespace BalancePuzzle.EditorScripts
         private void SaveSeed()
         {
             Undo.RecordObject(_mazeGenerator.MazeLevelDataSO, "Undo Scriptable Object");
-            _mazeGenerator.MazeLevelDataSO.levelSeed = _randomSeedValue;
             MazeJsonString mazeJsonString = CreateInstance<MazeJsonString>();
             mazeJsonString.levelJsonString = JsonUtility.ToJson(_mazeGenerator.MazeLevelData, true);
             AssetDatabase.CreateAsset(mazeJsonString, $"{GeneratorConstants.SaveLevelPath}/{_mazeGenerator.MazeLevelDataSO.name}.asset");
