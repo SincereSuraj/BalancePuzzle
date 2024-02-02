@@ -6,7 +6,7 @@ using Reusables.ScriptableObjectScripts;
 
 namespace BalancePuzzle.ManagerScripts
 {
-    public class SoundManager : Singleton<SoundManager>
+    public class SoundManager : MonoBehaviour
     {
         [Header("Audio Sources")]
         [SerializeField]
