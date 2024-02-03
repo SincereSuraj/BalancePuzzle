@@ -1,3 +1,4 @@
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -21,6 +22,10 @@ public class UIHandler : MonoBehaviour
     private bool joyStick_TiltButton = false;
     private int keyCount;
     private InputHandlingSystem touchInput;
+
+    [SerializeField]
+    private IntEventChannelSO OnStartLevel;
+
     private void Awake()
     {
         touchInput = new InputHandlingSystem();
@@ -38,7 +43,7 @@ public class UIHandler : MonoBehaviour
         tiltButtonObject = tiltButton.gameObject;
         joyStickButtonObject = joyStickButton.gameObject;
         touchInput.FindAction("ScreenTouch").performed += SetJoyStickPosition;
-        GameManager.Instance.OnStartLevel += LoadInventory;
+        OnStartLevel.Event += LoadInventory;
 #if !UNITY_EDITOR
         InputSystem.EnableDevice(Accelerometer.current);
 #endif
@@ -129,6 +134,7 @@ public class UIHandler : MonoBehaviour
     }
     private void OnDestroy()
     {
+        OnStartLevel.Event -= LoadInventory;
 #if !UNITY_EDITOR
         InputSystem.DisableDevice(Accelerometer.current);
 #endif

@@ -1,3 +1,4 @@
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using System;
 using TMPro;
 using UnityEngine;
@@ -5,13 +6,17 @@ using UnityEngine.UI;
 
 public class GiftPanel : MonoBehaviour
 {
-    public static Action<int, int> OnGiftRewardAdded;        // <coin, diamond>
-
     [SerializeField] private TextMeshProUGUI keyCountText;
     [SerializeField] private Image[] keysImg;                              // change color to darker to show on keys
     [SerializeField] private GameObject GetMoreKeysButton;
     [SerializeField] private GameObject ButtonGroup;
     [SerializeField] private GameObject ConclusionPanel;
+
+    // <coin, diamond>
+    [SerializeField]
+    private IntIntEventChangeSO OnGiftRewardAdded;
+    [SerializeField]
+    private IntIntEventChangeSO OnBoxOpen;
 
     private int keyCount = 3;
 
@@ -22,7 +27,7 @@ public class GiftPanel : MonoBehaviour
     }
     private void Start()
     {
-        GiftBox.OnBoxOpen += CollectFromGift;
+        OnBoxOpen.Event += CollectFromGift;
     }
     private void CollectFromGift(int coins, int diamonds)
     {
@@ -44,7 +49,7 @@ public class GiftPanel : MonoBehaviour
     }
     public void TakeAndContinue()
     {
-        OnGiftRewardAdded.Invoke(rewardCoin,rewardDiamond);
+        OnGiftRewardAdded.Raise(rewardCoin,rewardDiamond);
         gameObject.SetActive(false);
         ConclusionPanel.SetActive(true);
     }
@@ -64,6 +69,6 @@ public class GiftPanel : MonoBehaviour
     }
     private void OnDestroy()
     {
-        GiftBox.OnBoxOpen -= CollectFromGift;
+        OnBoxOpen.Event -= CollectFromGift;
     }
 }
