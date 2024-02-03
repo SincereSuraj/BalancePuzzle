@@ -11,17 +11,67 @@ public class GameManager : Singleton<GameManager>
     public Action<int> OnLevelComplete;
     public Action<int> OnStartLevel;
 
-    public int Level { get; private set; } = 1;
+    public int Level
+    {
+        get
+        {
+            return playerStat.GetCurrentStat().activeLevel;
+        }
+        private set
+        {
+            playerStat.UpdateLevel(value);
+        }
+    }
+    public int Coin
+    {
+        get
+        {
+            return playerStat.GetCurrentStat().coins;
+        }
+        private set
+        {
+            playerStat.UpdateCoins(value);
+        }
+    }
+    public int Diamond
+    {
+        get
+        {
+            return playerStat.GetCurrentStat().diamonds;
+        }
+        private set
+        {
+            playerStat.UpdateDiamonds(value);
+        }
+    }
+    public int Key
+    {
+        get
+        {
+            return playerStat.GetCurrentStat().keys;
+        }
+        private set
+        {
+            playerStat.UpdateKeys(value);
+        }
+    }
     public int BallCount { get; private set; } = 1;
-    
+
+    private PlayerDataHandler playerStat;
+
+    public override void Awake()
+    {
+        base.Awake();
+        playerStat = new PlayerDataHandler();
+    }
     private void Start()
     {
         SceneManager.sceneLoaded += SceneManager_sceneLoaded;
         OnLevelComplete += StartNextLevel;
-        Level = PlayerPrefs.GetInt("MazeBalancerActiveLevel", 1);
+        WinMenu.OnLevelRewardAdded += AddLevelReward;
+        GiftPanel.OnGiftRewardAdded += AddGiftReward;
         LoadSceneWithConfig();
     }
-
     private void SceneManager_sceneLoaded(Scene scene, LoadSceneMode sceneMode)
     {
         if (scene.name.Equals(gameScene.SceneName)) OnStartLevel?.Invoke(Level);
@@ -30,14 +80,12 @@ public class GameManager : Singleton<GameManager>
     private void StartNextLevel(int newLevel)           // Pass Level that Needs to be Loaded
     {
         Level = newLevel;
-        PlayerPrefs.SetInt("MazeBalancerActiveLevel", Level);
         LoadSceneWithConfig();
     }
     private void LoadSceneWithConfig()
     {
         StartCoroutine(IESceneChangeCoroutine());
     }
-
     private IEnumerator IESceneChangeCoroutine()
     {
         if (SceneManager.GetSceneByName(gameScene.SceneName).IsValid())
@@ -48,10 +96,19 @@ public class GameManager : Singleton<GameManager>
         SceneManager.LoadScene(gameScene, LoadSceneMode.Additive);
         yield break;
     }
+    private void AddLevelReward(int coins, int xp) => playerStat.AddLevelCollection(coins, xp);
 
+    public void AddKey()
+    {
+        Key++;
+    }
+    private void AddGiftReward(int coins, int diamonds) => playerStat.AddGiftCollection(coins, diamonds);
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= SceneManager_sceneLoaded;
         OnLevelComplete -= StartNextLevel;
+        WinMenu.OnLevelRewardAdded -= AddLevelReward;
+        GiftPanel.OnGiftRewardAdded -= AddGiftReward;
     }
+
 }
