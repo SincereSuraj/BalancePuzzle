@@ -24,7 +24,6 @@ MonoBehaviour:
     15,\n                33,\n                48\n            ],\n            \"blocks\":
     [\n                10,\n                32\n            ]\n        },\n       
     {\n            \"gaps\": [\n                11,\n                24,\n               
-    36,\n                54\n            ],\n            \"blocks\": [\n               
-    7,\n                29,\n                30,\n                59\n           
+    36,\n                54\n            ],\n            \"blocks\": [\n           
     ]\n        },\n        {\n            \"gaps\": [],\n            \"blocks\":
     []\n        }\n    ]\n}"

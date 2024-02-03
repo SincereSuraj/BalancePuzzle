@@ -32,8 +32,8 @@ public class ControlHandler : MonoBehaviour
         for (int i = 0; i < GameManager.Instance.BallCount; i++)
         {
             Vector2 pos = Random.insideUnitCircle.normalized * offset;
-            pos.y = pinBallSpawnY;
-            pinBalls[i] = Instantiate(pinBallPrefab, pos, Quaternion.identity, transform);
+            Vector3 ballPosition = new Vector3(pos.x, pinBallSpawnY, pos.y);
+            pinBalls[i] = Instantiate(pinBallPrefab, ballPosition, Quaternion.identity, transform);
         }
     }
     private void FixedUpdate()
