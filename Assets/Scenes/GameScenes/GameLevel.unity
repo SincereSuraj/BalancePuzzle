@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.17276813, g: 0.21589187, b: 0.29782563, a: 1}
+  m_IndirectSpecularColor: {r: 0.1273174, g: 0.13414761, b: 0.12107885, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -31308,6 +31308,8 @@ MonoBehaviour:
   <BaseRingParentTransform>k__BackingField: {fileID: 8803354233710864623}
   isTestingLevel: 0
   testLevel: 1
+  key: {fileID: 6899264083204147111, guid: c31b501425f49f143a52511ca8b8b4e7, type: 3}
+  keyParent: {fileID: 148720038429671162}
 --- !u!4 &8349211816720911055
 Transform:
   m_ObjectHideFlags: 0
@@ -31343,6 +31345,7 @@ MonoBehaviour:
   rotationRate: 10
   maxTilt: 20
   cameraTiltFactor: 0.3
+  TILT_SENSITIVITY: 5
 --- !u!4 &8803354233710864623
 Transform:
   m_ObjectHideFlags: 0

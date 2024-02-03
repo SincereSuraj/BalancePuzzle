@@ -45,7 +45,7 @@ public class ControlHandler : MonoBehaviour
     private void CollectInput()
     {
         Vector3 reading = Vector3.zero;
-        if (Application.platform != RuntimePlatform.WindowsPlayer)
+        if (Application.platform != RuntimePlatform.WindowsPlayer && Application.platform != RuntimePlatform.WindowsEditor)
         {
             if (Accelerometer.current.enabled)
             {

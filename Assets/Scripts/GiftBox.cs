@@ -1,0 +1,30 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Random = UnityEngine.Random;
+
+public class GiftBox : MonoBehaviour
+{
+    [SerializeField] private Button button;
+    [SerializeField] private Image lockImg;
+    [SerializeField] private TextMeshProUGUI value;
+
+    public static Action<int, int> OnBoxOpen;        // <coin, diamond>
+    public void GiftButtonPressed()
+    {
+        button.interactable = false;
+        if (Random.Range(0, 10) > 1)
+        {
+            int coins = Random.Range(20, 50);
+            value.text = coins.ToString() + " Coins";
+            OnBoxOpen.Invoke(coins, 0);
+        }
+        else
+        {
+            int diamonds = Random.Range(1, 2);
+            value.text = diamonds.ToString() + " Diamonds";
+            OnBoxOpen.Invoke(0, diamonds);
+        }
+    }
+}

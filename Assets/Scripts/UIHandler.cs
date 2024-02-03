@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -12,10 +13,13 @@ public class UIHandler : MonoBehaviour
     public Button tiltButton, joyStickButton;
     public RectTransform joyStickRect;
 
+    public Image[] startCountImg;
+    public TextMeshProUGUI coinValue, diamondValue;
+
     private GameObject tiltButtonObject, joyStickButtonObject;
 
     private bool joyStick_TiltButton = false;
-
+    private int keyCount;
     private InputHandlingSystem touchInput;
     private void Awake()
     {
@@ -34,9 +38,27 @@ public class UIHandler : MonoBehaviour
         tiltButtonObject = tiltButton.gameObject;
         joyStickButtonObject = joyStickButton.gameObject;
         touchInput.FindAction("ScreenTouch").performed += SetJoyStickPosition;
+        GameManager.Instance.OnStartLevel += LoadInventory;
 #if !UNITY_EDITOR
         InputSystem.EnableDevice(Accelerometer.current);
 #endif
+    }
+    private void LoadInventory(int _)
+    {
+        coinValue.text = GameManager.Instance.Coin.ToString();
+        diamondValue.text = GameManager.Instance.Diamond.ToString();
+
+        keyCount = GameManager.Instance.Key;
+        int i;
+        Debug.Log(keyCount);
+        for (i = 0; i < keyCount; i++)
+        {
+            startCountImg[i].color = Color.white;
+        }
+        for (; i < startCountImg.Length; i++)
+        {
+            startCountImg[i].color = Color.gray;
+        }
     }
     private void SetJoyStickPosition(InputAction.CallbackContext obj)
     {

@@ -161,6 +161,7 @@ namespace BalancePuzzle.Generator
             keyPosition.x = mazeRing.GetComponent<MeshRenderer>().localBounds.center.x - 0.365f;
             GameObject spawnedKey = Instantiate(key, keyPosition, Quaternion.identity, mazeRing.transform);
             spawnedKey.transform.localPosition = keyPosition;
+            spawnedKey.transform.localRotation = Quaternion.identity;
         }
 
         private void DestroyPreviousRingAndGenerateRing(int level)
