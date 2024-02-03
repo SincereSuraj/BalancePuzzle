@@ -1,3 +1,4 @@
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using System;
 using TMPro;
 using UnityEngine;
@@ -5,9 +6,6 @@ using UnityEngine.UI;
 
 public class WinMenu : MonoBehaviour
 {
-    public static Action<Inventory> OnWinStateEnter; //Creating event here because this object doesnt destroy on load <hasKey>
-    public static Action<int, int> OnLevelRewardAdded; //<coin,xp>
-
     public GameObject ConclusionPanel, GiftPanel;
     public Sprite offStar, onStar;
     public Image[] stars;
@@ -16,6 +14,19 @@ public class WinMenu : MonoBehaviour
 
     private int ballCount = 1, currentLevel = 1;
     private Inventory winRewards;
+
+
+    [SerializeField]
+    private IntEventChannelSO OnStartLevel;
+    [SerializeField]
+    private IntEventChannelSO OnLevelComplete;
+    //Creating event here because this object doesnt destroy on load <Inventory>
+    [SerializeField]
+    private IntIntEventChangeSO OnLevelRewardAdded;
+    //<coin,xp>
+    [SerializeField]
+    private InventoryEventSO OnWinStateEnter;       
+
     private void WinStateHandler(Inventory inv)
     {
         winRewards = inv;
@@ -64,22 +75,28 @@ public class WinMenu : MonoBehaviour
     }
     private void Start()
     {
-        OnWinStateEnter += WinStateHandler;
-        GameManager.Instance.OnStartLevel += (value) => gameObject.SetActive(false);
+        OnWinStateEnter.Event += WinStateHandler;
+        OnStartLevel.Event += Deactivate;
         gameObject.SetActive(false);
     }
     public void PlayNextLevel()
     {
-        OnLevelRewardAdded.Invoke(winRewards.levelCoinReward,winRewards.levelXpReward);
-        GameManager.Instance.OnLevelComplete?.Invoke(++currentLevel);
+        OnLevelRewardAdded.Raise(winRewards.levelCoinReward,winRewards.levelXpReward);
+        OnLevelComplete.Raise(++currentLevel);
     }
+
+    private void Deactivate(int _)
+    {
+        gameObject.SetActive(false);
+    }
+    
     public void PlaySameLevel()
     {
-        GameManager.Instance.OnLevelComplete?.Invoke(currentLevel);
+        OnLevelComplete.Raise(currentLevel);
     }
     private void OnDestroy()
     {
-        OnWinStateEnter -= WinStateHandler;
-        GameManager.Instance.OnStartLevel -= (value) => gameObject.SetActive(false);
+        OnWinStateEnter.Event -= WinStateHandler;
+        OnStartLevel.Event -= Deactivate;
     }
 }

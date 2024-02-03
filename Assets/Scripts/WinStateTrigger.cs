@@ -1,3 +1,4 @@
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -8,11 +9,14 @@ public class WinStateTrigger : MonoBehaviour
 {
     [SerializeField] private float radiusOfWinSpace = 0.3f;
     [SerializeField] private LayerMask collidingLayer;
-    //[SerializeField] private GameObject winMenu;
 
     private int activeBallCount = 1, currentLevel = 1;
     private GameManager gameManager;
     private Coroutine counterCoroutine = null;
+
+    [SerializeField]
+    private InventoryEventSO OnWinStateEnter;
+
     void Start()
     {
         gameManager = GameManager.Instance;
@@ -44,7 +48,7 @@ public class WinStateTrigger : MonoBehaviour
         {
             inventory.levelCoinReward = Random.Range(10, 20 + currentLevel);
             inventory.levelXpReward = Random.Range(1, 3) * currentLevel * 10;
-            WinMenu.OnWinStateEnter?.Invoke(inventory);
+            OnWinStateEnter.Raise(inventory);
         }
         counterCoroutine = null;
     }

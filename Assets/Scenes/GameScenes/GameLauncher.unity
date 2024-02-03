@@ -389,6 +389,7 @@ MonoBehaviour:
   button: {fileID: 73351226}
   lockImg: {fileID: 341455436}
   value: {fileID: 925190000}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &73351226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -539,6 +540,7 @@ MonoBehaviour:
   button: {fileID: 98490079}
   lockImg: {fileID: 245509970}
   value: {fileID: 1838512563}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &98490079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2122,6 +2124,7 @@ MonoBehaviour:
   button: {fileID: 405795759}
   lockImg: {fileID: 858300341}
   value: {fileID: 1885145103}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &405795759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2600,6 +2603,7 @@ MonoBehaviour:
   button: {fileID: 455106603}
   lockImg: {fileID: 1120483289}
   value: {fileID: 875233230}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &455106603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2999,6 +3003,10 @@ MonoBehaviour:
   gameScene:
     scene: {fileID: 102900000, guid: d96041654ecb0f548bbf44f7fa165e96, type: 3}
     sceneName: GameLevel
+  OnLevelComplete: {fileID: 11400000, guid: f7d88a5e9d149cb4e9b28f87cdd8dad4, type: 2}
+  OnStartLevel: {fileID: 11400000, guid: 9f17c6b72d4dcb74bbd36e0eb5d702e5, type: 2}
+  OnLevelRewardAdded: {fileID: 11400000, guid: d5290ebcb203a344a859147655d23602, type: 2}
+  OnGiftRewardAdded: {fileID: 11400000, guid: 5a5c20f4eff06d341a23cc4639b6f912, type: 2}
 --- !u!4 &553156424
 Transform:
   m_ObjectHideFlags: 0
@@ -3293,6 +3301,7 @@ MonoBehaviour:
   button: {fileID: 629827895}
   lockImg: {fileID: 672016331}
   value: {fileID: 219112279}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &629827895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3694,6 +3703,8 @@ MonoBehaviour:
   GetMoreKeysButton: {fileID: 1642058954}
   ButtonGroup: {fileID: 1836932657}
   ConclusionPanel: {fileID: 2094771982}
+  OnGiftRewardAdded: {fileID: 11400000, guid: 5a5c20f4eff06d341a23cc4639b6f912, type: 2}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &769540215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4085,6 +4096,7 @@ MonoBehaviour:
   button: {fileID: 855320111}
   lockImg: {fileID: 1171913765}
   value: {fileID: 1566350055}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &855320111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5308,6 +5320,7 @@ MonoBehaviour:
   - {fileID: 340965117}
   coinValue: {fileID: 756315245}
   diamondValue: {fileID: 2002208777}
+  OnStartLevel: {fileID: 11400000, guid: 9f17c6b72d4dcb74bbd36e0eb5d702e5, type: 2}
 --- !u!114 &991857277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5885,6 +5898,7 @@ MonoBehaviour:
   button: {fileID: 1153302806}
   lockImg: {fileID: 1534684549}
   value: {fileID: 493344625}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &1153302806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7617,6 +7631,10 @@ MonoBehaviour:
   - {fileID: 356769245}
   coinValue: {fileID: 1076821320}
   xpValue: {fileID: 1226001635}
+  OnStartLevel: {fileID: 11400000, guid: 9f17c6b72d4dcb74bbd36e0eb5d702e5, type: 2}
+  OnLevelComplete: {fileID: 11400000, guid: f7d88a5e9d149cb4e9b28f87cdd8dad4, type: 2}
+  OnLevelRewardAdded: {fileID: 11400000, guid: d5290ebcb203a344a859147655d23602, type: 2}
+  OnWinStateEnter: {fileID: 11400000, guid: df44371308ed8094ebd8b2fff97b8e09, type: 2}
 --- !u!1 &1633793003
 GameObject:
   m_ObjectHideFlags: 0
@@ -8112,6 +8130,7 @@ MonoBehaviour:
   button: {fileID: 1722741741}
   lockImg: {fileID: 1813783216}
   value: {fileID: 1437471054}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &1722741741
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9195,6 +9214,7 @@ MonoBehaviour:
   button: {fileID: 2002144259}
   lockImg: {fileID: 1117599278}
   value: {fileID: 340459420}
+  OnBoxOpen: {fileID: 11400000, guid: 5b93d3a85caf7b74a85594ec377b6304, type: 2}
 --- !u!114 &2002144259
 MonoBehaviour:
   m_ObjectHideFlags: 0

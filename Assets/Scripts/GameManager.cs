@@ -1,4 +1,5 @@
 using Helpers;
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -8,8 +9,14 @@ public class GameManager : Singleton<GameManager>
 {
     public SceneField gameScene;
 
-    public Action<int> OnLevelComplete;
-    public Action<int> OnStartLevel;
+    [SerializeField]
+    private IntEventChannelSO OnLevelComplete;
+    [SerializeField]
+    private IntEventChannelSO OnStartLevel;
+    [SerializeField]
+    private IntIntEventChangeSO OnLevelRewardAdded;
+    [SerializeField]
+    private IntIntEventChangeSO OnGiftRewardAdded;
 
     public int Level
     {
@@ -67,14 +74,14 @@ public class GameManager : Singleton<GameManager>
     private void Start()
     {
         SceneManager.sceneLoaded += SceneManager_sceneLoaded;
-        OnLevelComplete += StartNextLevel;
-        WinMenu.OnLevelRewardAdded += AddLevelReward;
-        GiftPanel.OnGiftRewardAdded += AddGiftReward;
+        OnLevelComplete.Event += StartNextLevel;
+        OnLevelRewardAdded.Event += AddLevelReward;
+        OnGiftRewardAdded.Event += AddGiftReward;
         LoadSceneWithConfig();
     }
     private void SceneManager_sceneLoaded(Scene scene, LoadSceneMode sceneMode)
     {
-        if (scene.name.Equals(gameScene.SceneName)) OnStartLevel?.Invoke(Level);
+        if (scene.name.Equals(gameScene.SceneName)) OnStartLevel.Raise(Level);
     }
 
     private void StartNextLevel(int newLevel)           // Pass Level that Needs to be Loaded
@@ -106,9 +113,9 @@ public class GameManager : Singleton<GameManager>
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= SceneManager_sceneLoaded;
-        OnLevelComplete -= StartNextLevel;
-        WinMenu.OnLevelRewardAdded -= AddLevelReward;
-        GiftPanel.OnGiftRewardAdded -= AddGiftReward;
+        OnLevelComplete.Event -= StartNextLevel;
+        OnLevelRewardAdded.Event -= AddLevelReward;
+        OnGiftRewardAdded.Event -= AddGiftReward;
     }
 
 }

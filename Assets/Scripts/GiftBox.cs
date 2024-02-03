@@ -1,3 +1,4 @@
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using System;
 using TMPro;
 using UnityEngine;
@@ -10,7 +11,10 @@ public class GiftBox : MonoBehaviour
     [SerializeField] private Image lockImg;
     [SerializeField] private TextMeshProUGUI value;
 
-    public static Action<int, int> OnBoxOpen;        // <coin, diamond>
+    // <coin, diamond>
+    [SerializeField]
+    private IntIntEventChangeSO OnBoxOpen;
+
     public void GiftButtonPressed()
     {
         button.interactable = false;
@@ -18,13 +22,13 @@ public class GiftBox : MonoBehaviour
         {
             int coins = Random.Range(20, 50);
             value.text = coins.ToString() + " Coins";
-            OnBoxOpen.Invoke(coins, 0);
+            OnBoxOpen.Raise(coins, 0);
         }
         else
         {
             int diamonds = Random.Range(1, 2);
             value.text = diamonds.ToString() + " Diamonds";
-            OnBoxOpen.Invoke(0, diamonds);
+            OnBoxOpen.Raise(0, diamonds);
         }
     }
 }

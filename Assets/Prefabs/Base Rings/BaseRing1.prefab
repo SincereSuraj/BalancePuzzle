@@ -156,6 +156,7 @@ MonoBehaviour:
   collidingLayer:
     serializedVersion: 2
     m_Bits: 2048
+  OnWinStateEnter: {fileID: 11400000, guid: df44371308ed8094ebd8b2fff97b8e09, type: 2}
 --- !u!135 &5290746165057609702
 SphereCollider:
   m_ObjectHideFlags: 0

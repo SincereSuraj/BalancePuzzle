@@ -1,4 +1,5 @@
 using BalancePuzzle.Generator;
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,9 +16,12 @@ public class ControlHandler : MonoBehaviour
     private GameObject[] pinBalls;
     private InputHandlingSystem inputs;
 
+    [SerializeField]
+    private FloatEventChannelSO OnSpawnBall;
+
     private void Awake()
     {
-        MazeGenerator.OnSpawnBall += EstablishBallConfiguration;
+        OnSpawnBall.Event += EstablishBallConfiguration;
         inputs = new InputHandlingSystem();
     }
     private void Start()
@@ -83,6 +87,6 @@ public class ControlHandler : MonoBehaviour
     }
     private void OnDestroy()
     {
-        MazeGenerator.OnSpawnBall -= EstablishBallConfiguration;
+        OnSpawnBall.Event -= EstablishBallConfiguration;
     }
 }

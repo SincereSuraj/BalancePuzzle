@@ -1,3 +1,4 @@
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -33,14 +34,16 @@ namespace BalancePuzzle.Generator
         [SerializeField]
         private GameObject keyParent;
 
-        public static event System.Action<float> OnSpawnBall;
+        [SerializeField]
+        private IntEventChannelSO OnStartLevel;
+        [SerializeField]
+        private FloatEventChannelSO OnSpawnBall;
 
         public MazeLevel MazeLevelData { get; private set; }
 
         private void Awake()
         {
-            if (GameManager.Instance)
-                GameManager.Instance.OnStartLevel += DestroyPreviousRingAndGenerateRing;
+            OnStartLevel.Event += DestroyPreviousRingAndGenerateRing;
         }
 
         private void Start()
@@ -80,7 +83,7 @@ namespace BalancePuzzle.Generator
                 }
             }
             float spawnBallPositionOffset = 0.765f + ((mazeLevelData.rings.Length - 2) * .73f);
-            OnSpawnBall?.Invoke(spawnBallPositionOffset);
+            OnSpawnBall.Raise(spawnBallPositionOffset);
             int randomKeyIndex = Random.Range(0, _spawnedRingList.Count);
             GenerateKeyPosition(_spawnedRingList[randomKeyIndex]);
         }
@@ -191,8 +194,7 @@ namespace BalancePuzzle.Generator
 
         private void OnDestroy()
         {
-            if (GameManager.Instance)
-                GameManager.Instance.OnStartLevel -= DestroyPreviousRingAndGenerateRing;
+            OnStartLevel.Event -= DestroyPreviousRingAndGenerateRing;
         }
     }
 }
