@@ -50,7 +50,6 @@ public class UIHandler : MonoBehaviour
 
         keyCount = GameManager.Instance.Key;
         int i;
-        Debug.Log(keyCount);
         for (i = 0; i < keyCount; i++)
         {
             startCountImg[i].color = Color.white;

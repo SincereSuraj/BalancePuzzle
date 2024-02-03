@@ -21,6 +21,5 @@ MonoBehaviour:
     ]\n        },\n        {\n            \"gaps\": [\n                18\n           
     ],\n            \"blocks\": [\n                3\n            ]\n        },\n       
     {\n            \"gaps\": [\n                16,\n                40\n           
-    ],\n            \"blocks\": [\n                3,\n                36\n           
-    ]\n        },\n        {\n            \"gaps\": [],\n            \"blocks\":
-    []\n        }\n    ]\n}"
+    ],\n            \"blocks\": [\n            ]\n        },\n        {\n           
+    \"gaps\": [],\n            \"blocks\": []\n        }\n    ]\n}"
