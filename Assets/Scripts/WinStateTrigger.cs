@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
+using Random = UnityEngine.Random;
 
 public class WinStateTrigger : MonoBehaviour
 {
@@ -8,21 +10,22 @@ public class WinStateTrigger : MonoBehaviour
     [SerializeField] private LayerMask collidingLayer;
     //[SerializeField] private GameObject winMenu;
 
-    private int activeBallCount = 1;
+    private int activeBallCount = 1, currentLevel = 1;
     private GameManager gameManager;
     private Coroutine counterCoroutine = null;
     void Start()
     {
         gameManager = GameManager.Instance;
 
-        if(gameManager != null ) 
+        if (gameManager != null)
         {
             activeBallCount = gameManager.BallCount;
+            currentLevel = gameManager.Level;
         }
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(counterCoroutine == null)
+        if (counterCoroutine == null)
         {
             counterCoroutine = StartCoroutine(CountScoredBalls());
         }
@@ -30,11 +33,18 @@ public class WinStateTrigger : MonoBehaviour
     private IEnumerator CountScoredBalls()
     {
         yield return new WaitForSeconds(1);
-        int pottedCount = Physics.OverlapSphere(transform.position, radiusOfWinSpace, collidingLayer).Length;
+        Collider[] col = Physics.OverlapSphere(transform.position, radiusOfWinSpace, collidingLayer);
+        Inventory inventory = new Inventory();
+        foreach (Collider c in col)
+        {
+            inventory.hasKey = inventory.hasKey || c.GetComponent<PinBall>().GetInventory().hasKey;
+        }
+        int pottedCount = col.Length;
         if (pottedCount == activeBallCount)
         {
-            //winMenu.SetActive(true);
-            WinMenu.OnWinStateEnter?.Invoke();
+            inventory.levelCoinReward = Random.Range(10, 20 + currentLevel);
+            inventory.levelXpReward = Random.Range(1, 3) * currentLevel * 10;
+            WinMenu.OnWinStateEnter?.Invoke(inventory);
         }
         counterCoroutine = null;
     }

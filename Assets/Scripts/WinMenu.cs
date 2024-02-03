@@ -2,22 +2,37 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using Random = UnityEngine.Random;
 
 public class WinMenu : MonoBehaviour
 {
-    public static Action OnWinStateEnter; //Creating event here because this object doesnt destroy on load.
+    public static Action<Inventory> OnWinStateEnter; //Creating event here because this object doesnt destroy on load <hasKey>
+    public static Action<int, int> OnLevelRewardAdded; //<coin,xp>
 
+    public GameObject ConclusionPanel, GiftPanel;
     public Sprite offStar, onStar;
     public Image[] stars;
 
     public TextMeshProUGUI coinValue, xpValue;
 
     private int ballCount = 1, currentLevel = 1;
-
-    private void WinStateHandler()
+    private Inventory winRewards;
+    private void WinStateHandler(Inventory inv)
     {
+        winRewards = inv;
+
+        if (inv.hasKey) GameManager.Instance.AddKey();
+
+        GiftPanel.SetActive(false);
+        ConclusionPanel.SetActive(false);
         gameObject.SetActive(true);
+        if (GameManager.Instance.Key >= 3)
+        {
+            GiftPanel.SetActive(true);
+        }
+        else
+        {
+            ConclusionPanel.SetActive(true);
+        }
     }
     private void OnEnable()
     {
@@ -44,8 +59,8 @@ public class WinMenu : MonoBehaviour
     }
     private void FillCoinAndXp()
     {
-        coinValue.text = $"+{Random.Range(10, 25)}";
-        xpValue.text = $"+{Random.Range(10, 20) * 10}";
+        coinValue.text = $"+{winRewards.levelCoinReward}";
+        xpValue.text = $"+{winRewards.levelXpReward}";
     }
     private void Start()
     {
@@ -55,6 +70,7 @@ public class WinMenu : MonoBehaviour
     }
     public void PlayNextLevel()
     {
+        OnLevelRewardAdded.Invoke(winRewards.levelCoinReward,winRewards.levelXpReward);
         GameManager.Instance.OnLevelComplete?.Invoke(++currentLevel);
     }
     public void PlaySameLevel()
