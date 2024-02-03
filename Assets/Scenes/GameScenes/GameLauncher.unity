@@ -1088,7 +1088,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clickAudioClip: {fileID: 8300000, guid: 1f1c7523c8bffc340bad080dd0e0332f, type: 3}
+  clickAudioClip: {fileID: 8300000, guid: 918689a9609749a4bb275334cec06413, type: 3}
   OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1 &413285693
 GameObject:
@@ -1205,7 +1205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clickAudioClip: {fileID: 8300000, guid: 1f1c7523c8bffc340bad080dd0e0332f, type: 3}
+  clickAudioClip: {fileID: 8300000, guid: 918689a9609749a4bb275334cec06413, type: 3}
   OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1 &479392380
 GameObject:
@@ -1613,7 +1613,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clickAudioClip: {fileID: 8300000, guid: 1f1c7523c8bffc340bad080dd0e0332f, type: 3}
+  clickAudioClip: {fileID: 8300000, guid: 918689a9609749a4bb275334cec06413, type: 3}
   OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1 &700712380
 GameObject:
@@ -1624,7 +1624,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 700712381}
-  - component: {fileID: 700712382}
   m_Layer: 5
   m_Name: ControlSelection
   m_TagString: Untagged
@@ -1653,20 +1652,6 @@ RectTransform:
   m_AnchoredPosition: {x: 246.8, y: 0}
   m_SizeDelta: {x: 300, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &700712382
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 700712380}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  clickAudioClip: {fileID: 8300000, guid: 1f1c7523c8bffc340bad080dd0e0332f, type: 3}
-  OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1 &807138964
 GameObject:
   m_ObjectHideFlags: 0
@@ -2156,7 +2141,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clickAudioClip: {fileID: 8300000, guid: 1f1c7523c8bffc340bad080dd0e0332f, type: 3}
+  clickAudioClip: {fileID: 8300000, guid: 918689a9609749a4bb275334cec06413, type: 3}
   OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1 &903822401
 GameObject:
@@ -2170,6 +2155,7 @@ GameObject:
   - component: {fileID: 903822404}
   - component: {fileID: 903822403}
   - component: {fileID: 903822402}
+  - component: {fileID: 903822406}
   m_Layer: 5
   m_Name: JoyStickButton
   m_TagString: Untagged
@@ -2291,6 +2277,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &903822406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903822401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickAudioClip: {fileID: 8300000, guid: 918689a9609749a4bb275334cec06413, type: 3}
+  OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1 &912438222
 GameObject:
   m_ObjectHideFlags: 0
@@ -3265,7 +3265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clickAudioClip: {fileID: 8300000, guid: 1f1c7523c8bffc340bad080dd0e0332f, type: 3}
+  clickAudioClip: {fileID: 8300000, guid: 918689a9609749a4bb275334cec06413, type: 3}
   OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1 &1440422011
 GameObject:
@@ -3393,6 +3393,7 @@ GameObject:
   - component: {fileID: 1539680005}
   - component: {fileID: 1539680004}
   - component: {fileID: 1539680006}
+  - component: {fileID: 1539680007}
   m_Layer: 5
   m_Name: TiltButton
   m_TagString: Untagged
@@ -3514,6 +3515,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1539680007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539680002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickAudioClip: {fileID: 8300000, guid: 918689a9609749a4bb275334cec06413, type: 3}
+  OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1 &1629132576
 GameObject:
   m_ObjectHideFlags: 0
@@ -4025,7 +4040,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clickAudioClip: {fileID: 8300000, guid: 1f1c7523c8bffc340bad080dd0e0332f, type: 3}
+  clickAudioClip: {fileID: 8300000, guid: 918689a9609749a4bb275334cec06413, type: 3}
   OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1 &1936184381
 GameObject:
