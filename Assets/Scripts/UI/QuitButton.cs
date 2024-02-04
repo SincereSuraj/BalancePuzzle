@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Android;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using static UnityEngine.InputSystem.InputAction;
 
 namespace BalancePuzzle.UI
 {
@@ -19,21 +20,18 @@ namespace BalancePuzzle.UI
 
         private void OnEnable()
         {
-            print(Keyboard.current);
+            action.started += Quit;
             action.Enable();
+        }
+
+        private void Quit(CallbackContext ctx)
+        {
+            OnQuitButtonPressed();
         }
 
         private void Start()
         {
             quitButton.onClick.AddListener(OnQuitButtonPressed);
-        }
-
-        private void Update()
-        {
-            if(action.WasPerformedThisFrame())
-            {
-                OnQuitButtonPressed();
-            }
         }
 
         private void OnQuitButtonPressed()
@@ -60,6 +58,7 @@ namespace BalancePuzzle.UI
         
         private void OnDisable()
         {
+            action.started -= Quit;
             action.Disable();
         }
 

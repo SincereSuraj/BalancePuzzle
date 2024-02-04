@@ -797,9 +797,9 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 
-      m_Id: aa6b8ec7-05ee-45a5-9864-266e53d7ec23
-      m_Path: <Keyboard>/escape
-      m_Interactions: 
+      m_Id: e834d688-2dbc-4cdd-9285-643f8ab30c7b
+      m_Path: '*/{Back}'
+      m_Interactions: Press(behavior=1)
       m_Processors: 
       m_Groups: 
       m_Action: Action
