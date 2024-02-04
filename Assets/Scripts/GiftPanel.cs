@@ -23,6 +23,10 @@ public class GiftPanel : MonoBehaviour
     private int rewardCoin = 0, rewardDiamond = 0;
     private void OnEnable()
     {
+        GetMoreKeysButton.SetActive(true);
+        ButtonGroup.SetActive(false);
+
+        keyCount = 3;
         rewardCoin = rewardDiamond = 0;
     }
     private void Start()
@@ -49,7 +53,7 @@ public class GiftPanel : MonoBehaviour
     }
     public void TakeAndContinue()
     {
-        OnGiftRewardAdded.Raise(rewardCoin,rewardDiamond);
+        OnGiftRewardAdded.Raise(rewardCoin, rewardDiamond);
         gameObject.SetActive(false);
         ConclusionPanel.SetActive(true);
     }
