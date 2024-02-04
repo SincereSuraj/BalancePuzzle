@@ -1,5 +1,4 @@
 using Reusables.ScriptableObjectScripts.EventSystemScripts;
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,7 +13,11 @@ public class GiftBox : MonoBehaviour
     // <coin, diamond>
     [SerializeField]
     private IntIntEventChangeSO OnBoxOpen;
-
+    private void OnEnable()
+    {
+        button.interactable = true;
+        value.text = string.Empty;
+    }
     public void GiftButtonPressed()
     {
         button.interactable = false;

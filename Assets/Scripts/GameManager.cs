@@ -55,7 +55,9 @@ public class GameManager : Singleton<GameManager>
     {
         get
         {
-            return playerStat.GetCurrentStat().keys;
+            int x = playerStat.GetCurrentStat().keys;
+            if (x > 3) return 3;
+            else return x;
         }
         private set
         {

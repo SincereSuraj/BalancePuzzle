@@ -7,7 +7,6 @@ using UnityEngine.UI;
 public class WinMenu : MonoBehaviour
 {
     public GameObject ConclusionPanel, GiftPanel;
-    public Sprite offStar, onStar;
     public Image[] stars;
 
     public TextMeshProUGUI coinValue, xpValue;
@@ -61,11 +60,11 @@ public class WinMenu : MonoBehaviour
         int i;
         for (i = 0; i < ballCount; i++)
         {
-            stars[i].sprite = onStar;
+            stars[i].color = Color.white;
         }
         for (; i < stars.Length; i++)
         {
-            stars[i].sprite = offStar;
+            stars[i].color = Color.gray;
         }
     }
     private void FillCoinAndXp()

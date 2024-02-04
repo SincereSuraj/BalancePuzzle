@@ -14,17 +14,20 @@ public class UIHandler : MonoBehaviour
     public Button tiltButton, joyStickButton;
     public RectTransform joyStickRect;
 
+    public GameObject PauseMenu;
+
     public Image[] startCountImg;
     public TextMeshProUGUI coinValue, diamondValue;
 
     private GameObject tiltButtonObject, joyStickButtonObject;
 
     private bool joyStick_TiltButton = false;
-    private int keyCount;
     private InputHandlingSystem touchInput;
 
     [SerializeField]
     private IntEventChannelSO OnStartLevel;
+    [SerializeField]
+    private IntIntEventChangeSO OnGiftRewardAdded;
 
     private void Awake()
     {
@@ -40,30 +43,45 @@ public class UIHandler : MonoBehaviour
     }
     void Start()
     {
+        thisPointer = this;
         tiltButtonObject = tiltButton.gameObject;
         joyStickButtonObject = joyStickButton.gameObject;
         touchInput.FindAction("ScreenTouch").performed += SetJoyStickPosition;
+        OnGiftRewardAdded.Event += GiftRewardUpdate;
         OnStartLevel.Event += LoadInventory;
 #if !UNITY_EDITOR
         InputSystem.EnableDevice(Accelerometer.current);
 #endif
+    }
+    private void GiftRewardUpdate(int coins, int diamonds) => Invoke(nameof(UpdateBalance), 0.1f);
+    private void UpdateBalance()
+    {
+        coinValue.text = GameManager.Instance.Coin.ToString();
+        diamondValue.text = GameManager.Instance.Diamond.ToString();
     }
     private void LoadInventory(int _)
     {
         coinValue.text = GameManager.Instance.Coin.ToString();
         diamondValue.text = GameManager.Instance.Diamond.ToString();
 
-        keyCount = GameManager.Instance.Key;
+        UpdateKeyInventory(GameManager.Instance.Key);
+        PauseMenu.SetActive(false);
+    }
+
+    private static UIHandler thisPointer;
+    public static void UpdateKeyInventory(int keyCount)            //Using Static Method to access UpdateKeyMethod
+    {
         int i;
         for (i = 0; i < keyCount; i++)
         {
-            startCountImg[i].color = Color.white;
+            thisPointer.startCountImg[i].color = Color.white;
         }
-        for (; i < startCountImg.Length; i++)
+        for (; i < thisPointer.startCountImg.Length; i++)
         {
-            startCountImg[i].color = Color.gray;
+            thisPointer.startCountImg[i].color = Color.gray;
         }
     }
+
     private void SetJoyStickPosition(InputAction.CallbackContext obj)
     {
         TouchState state = obj.ReadValue<TouchState>();
@@ -134,6 +152,8 @@ public class UIHandler : MonoBehaviour
     }
     private void OnDestroy()
     {
+        thisPointer = null;
+        OnGiftRewardAdded.Event -= GiftRewardUpdate;
         OnStartLevel.Event -= LoadInventory;
 #if !UNITY_EDITOR
         InputSystem.DisableDevice(Accelerometer.current);

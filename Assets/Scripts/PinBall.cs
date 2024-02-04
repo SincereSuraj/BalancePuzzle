@@ -17,6 +17,7 @@ public class PinBall : MonoBehaviour
         if (collision.CompareTag("Key"))
         {
             inventory.hasKey = true;
+            UIHandler.UpdateKeyInventory(GameManager.Instance.Key + 1);
             collision.gameObject.SetActive(false); // Replace with key grab animation
         }
     }
