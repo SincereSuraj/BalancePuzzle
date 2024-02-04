@@ -1,17 +1,13 @@
 using Helpers;
+using UnityEditor;
 using UnityEngine;
-using UnityEngine.Android;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 using static UnityEngine.InputSystem.InputAction;
 
 namespace BalancePuzzle.UI
 {
-    public class QuitButton : MonoBehaviour
+    public class MobileQuitButton : MonoBehaviour
     {
-        [SerializeField]
-        private Button quitButton;
-
         [SerializeField]
         private DialougeBoxPopup dialougeBoxPopup;
 
@@ -29,11 +25,6 @@ namespace BalancePuzzle.UI
             OnQuitButtonPressed();
         }
 
-        private void Start()
-        {
-            quitButton.onClick.AddListener(OnQuitButtonPressed);
-        }
-
         private void OnQuitButtonPressed()
         {
             dialougeBoxPopup.ShowDialouge(
@@ -43,7 +34,11 @@ namespace BalancePuzzle.UI
                         "Yes",
                         () =>
                         {
-                            Debug.Log("Yes Clicked");
+                            #if UNITY_EDITOR
+                            EditorApplication.isPlaying = false;
+                            #endif
+
+                            Application.Quit();
                             dialougeBoxPopup.HideDialugeBox();
                         }
                     }, {
@@ -60,11 +55,6 @@ namespace BalancePuzzle.UI
         {
             action.started -= Quit;
             action.Disable();
-        }
-
-        private void OnDestroy()
-        {
-            quitButton.onClick.RemoveAllListeners();
         }
     }
 }

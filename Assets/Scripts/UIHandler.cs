@@ -11,7 +11,7 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 public class UIHandler : MonoBehaviour
 {
-    public Button tiltButton, joyStickButton;
+    public Button tiltButton, joyStickButton, muteButton, umMuteButton;
     public RectTransform joyStickRect;
 
     public GameObject PauseMenu;
@@ -28,10 +28,17 @@ public class UIHandler : MonoBehaviour
     private IntEventChannelSO OnStartLevel;
     [SerializeField]
     private IntIntEventChangeSO OnGiftRewardAdded;
+    [SerializeField]
+    private VoidEventChannelSO OnMute;
+    [SerializeField]
+    private VoidEventChannelSO OnUnMute;
 
     private void Awake()
     {
         touchInput = new InputHandlingSystem();
+
+        muteButton.onClick.AddListener(OnMuteButtonPressed);
+        umMuteButton.onClick.AddListener(OnUnMuteButtonPressed);
     }
     private void OnEnable()
     {
@@ -150,11 +157,30 @@ public class UIHandler : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+
+    private void OnMuteButtonPressed()
+    {
+        OnMute.Raise();
+        umMuteButton.gameObject.SetActive(true);
+        muteButton.gameObject.SetActive(false);
+    }
+
+    private void OnUnMuteButtonPressed()
+    {
+        OnUnMute.Raise();
+        muteButton.gameObject.SetActive(true);
+        umMuteButton.gameObject.SetActive(false);
+    }
+
     private void OnDestroy()
     {
         thisPointer = null;
         OnGiftRewardAdded.Event -= GiftRewardUpdate;
         OnStartLevel.Event -= LoadInventory;
+
+        muteButton.onClick.RemoveAllListeners();
+        umMuteButton.onClick.RemoveAllListeners();
+
 #if !UNITY_EDITOR
         InputSystem.DisableDevice(Accelerometer.current);
 #endif
