@@ -8,14 +8,24 @@ public class MenuHandler : MonoBehaviour
 {
 
     public Color selectedColor, defaultColor;
-    public GameObject mainPanel, settingPanel,levelPanel, gameHUD;
-    public Button[] settingBtns;
-    public GameObject[] settingAreas;
-    //soundmusic toggle
-    public GameObject soundOnToggle, soundOffToggle;
-    public GameObject musicOnToggle, musicOffToggle;
+    public GameObject mainPanel, settingPanel, levelPanel, gameHUD;
+    //setting toggle toggle
+    public Sprite settingIcon, downIcon;
+    public Sprite soundOnIcon, soundOffIcon, musicOnIcon, musicOffIcon, vibrateOnIcon, vibrateOffIcon;
+    private bool isSoudnOn, isMusicOn, isVibrateOn;
     public string gameSceneName;
 
+    public Button settingBtn,musicBtn,soundBtn,vibrateBtn;
+    private Animator settingAnim;
+
+    //SKIN BALL 
+    public GameObject ballRef;
+
+    public MenuSoundHandler menuSoundHandler;
+    private void Start()
+    {
+        settingAnim = settingBtn.transform.parent.GetComponent<Animator>();
+    }
     public void PlayBtn()
     {
         SceneManager.LoadScene(gameSceneName);
@@ -24,21 +34,20 @@ public class MenuHandler : MonoBehaviour
     {
         Application.Quit();
     }
-    public void SettingGameBtn(int index)
+    public void SettingGameBtnToggle()
     {
-        for (int i = 0; i < settingBtns.Length; i++)
+        Image settingIconImage = settingBtn.GetComponent<Image>();
+        if (settingAnim.GetBool("On"))
         {
-            if (i == index)
-            {
-                settingBtns[i].GetComponent<Image>().color = selectedColor;
-                settingAreas[i].SetActive(true);
-            }
-            else
-            {
-                settingBtns[i].GetComponent<Image>().color = defaultColor;
-                settingAreas[i].SetActive(false);
-            }
-
+            settingIconImage.sprite = settingIcon;
+            settingAnim.SetBool("On", false);
+            menuSoundHandler.PlayCloseSettingSound();
+        }
+        else
+        {
+            settingIconImage.sprite = downIcon;
+            settingAnim.SetBool("On", true);
+            menuSoundHandler.PlayOpenSettingSound();
         }
     }
     public void SettingBtn()
@@ -59,31 +68,45 @@ public class MenuHandler : MonoBehaviour
     {
         levelPanel.SetActive(false);
     }
-    public void ToggleSound(bool isOn)
-    {
-        if (isOn)
-        {
-            soundOnToggle.transform.GetChild(0).gameObject.SetActive(true);
-            soundOffToggle.transform.GetChild(0).gameObject.SetActive(false);
-        }
+    //setting toggle
+    public void SoundToggle()
+    { 
+        isSoudnOn = !isSoudnOn;
+        menuSoundHandler.SelectSound();
+        if (isSoudnOn)
+            soundBtn.GetComponent<Image>().sprite = soundOffIcon;
         else
         {
-            soundOnToggle.transform.GetChild(0).gameObject.SetActive(false);
-            soundOffToggle.transform.GetChild(0).gameObject.SetActive(true);
+            soundBtn.GetComponent<Image>().sprite = soundOnIcon;
         }
     }
-    public void ToggleMusic(bool isOn)
+    public void MusicToggle()
     {
-        if (isOn)
-        {
-            musicOnToggle.transform.GetChild(0).gameObject.SetActive(true);
-            musicOffToggle.transform.GetChild(0).gameObject.SetActive(false);
-        }
+        isMusicOn = !isMusicOn;
+        menuSoundHandler.SelectSound();
+        if (isMusicOn)
+            musicBtn.GetComponent<Image>().sprite = musicOffIcon;
         else
         {
-            musicOnToggle.transform.GetChild(0).gameObject.SetActive(false);
-            musicOffToggle.transform.GetChild(0).gameObject.SetActive(true);
+            musicBtn.GetComponent<Image>().sprite = musicOnIcon;
         }
+    }
+    public void VibrateToggle()
+    {
+        isVibrateOn = !isVibrateOn;
+        menuSoundHandler.SelectSound();
+        if (isVibrateOn)
+            vibrateBtn.GetComponent<Image>().sprite = vibrateOffIcon;
+        else
+        {
+            vibrateBtn.GetComponent<Image>().sprite = vibrateOnIcon;
+        }
+    }
 
+    //ball changes skin
+    public void ChangeSkinDisplay(GameObject go)
+    {
+        Color Cgo = go.GetComponent<Image>().color;
+        ballRef.GetComponent<Renderer>().material.color = Cgo;
     }
 }
