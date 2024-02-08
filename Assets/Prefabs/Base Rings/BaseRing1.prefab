@@ -157,6 +157,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 2048
   OnWinStateEnter: {fileID: 11400000, guid: df44371308ed8094ebd8b2fff97b8e09, type: 2}
+  OnSfxPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
+  keyTakeAudioClip: {fileID: 8300000, guid: f718d4f580fdd6d449eb769b82e8d4e8, type: 3}
 --- !u!135 &5290746165057609702
 SphereCollider:
   m_ObjectHideFlags: 0

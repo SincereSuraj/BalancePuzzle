@@ -17,6 +17,11 @@ public class WinStateTrigger : MonoBehaviour
     [SerializeField]
     private InventoryEventSO OnWinStateEnter;
 
+    [SerializeField]
+    private AudioEventChannelSO OnSfxPlay;
+    [SerializeField]
+    private AudioClip keyTakeAudioClip;
+
     void Start()
     {
         gameManager = GameManager.Instance;
@@ -49,6 +54,7 @@ public class WinStateTrigger : MonoBehaviour
             inventory.levelCoinReward = Random.Range(10, 20 + currentLevel);
             inventory.levelXpReward = Random.Range(1, 3) * currentLevel * 10;
             OnWinStateEnter.Raise(inventory);
+            OnSfxPlay.Raise(keyTakeAudioClip);
         }
         counterCoroutine = null;
     }
