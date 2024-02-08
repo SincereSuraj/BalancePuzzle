@@ -1,8 +1,14 @@
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using UnityEngine;
 
 public class PinBall : MonoBehaviour
 {
     private Inventory inventory;
+
+    [SerializeField]
+    private AudioEventChannelSO OnSfxPlay;
+    [SerializeField]
+    private AudioClip keyTakeAudioClip;
 
     private void Start()
     {
@@ -19,6 +25,7 @@ public class PinBall : MonoBehaviour
             inventory.hasKey = true;
             UIHandler.UpdateKeyInventory(GameManager.Instance.Key + 1);
             collision.gameObject.SetActive(false); // Replace with key grab animation
+            OnSfxPlay.Raise(keyTakeAudioClip);
         }
     }
 }
