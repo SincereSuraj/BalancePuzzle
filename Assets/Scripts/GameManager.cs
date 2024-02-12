@@ -66,12 +66,15 @@ public class GameManager : Singleton<GameManager>
     }
     public int BallCount { get; private set; } = 1;
 
+    public UserSettings playerSettings;
+
     private PlayerDataHandler playerStat;
 
     public override void Awake()
     {
         base.Awake();
         playerStat = new PlayerDataHandler();
+        playerSettings = new UserSettings();
     }
     private void Start()
     {
@@ -79,6 +82,7 @@ public class GameManager : Singleton<GameManager>
         OnLevelComplete.Event += StartNextLevel;
         OnLevelRewardAdded.Event += AddLevelReward;
         OnGiftRewardAdded.Event += AddGiftReward;
+
         LoadSceneWithConfig();
     }
     private void SceneManager_sceneLoaded(Scene scene, LoadSceneMode sceneMode)
@@ -93,6 +97,7 @@ public class GameManager : Singleton<GameManager>
     }
     private void LoadSceneWithConfig()
     {
+        playerSettings.WritePlayerSettings();
         StartCoroutine(IESceneChangeCoroutine());
     }
     private IEnumerator IESceneChangeCoroutine()
@@ -112,6 +117,7 @@ public class GameManager : Singleton<GameManager>
         Key++;
     }
     private void AddGiftReward(int coins, int diamonds) => playerStat.AddGiftCollection(coins, diamonds);
+
     private void OnDestroy()
     {
         SceneManager.sceneLoaded -= SceneManager_sceneLoaded;
@@ -119,5 +125,4 @@ public class GameManager : Singleton<GameManager>
         OnLevelRewardAdded.Event -= AddLevelReward;
         OnGiftRewardAdded.Event -= AddGiftReward;
     }
-
 }
