@@ -66,12 +66,27 @@ public class UIHandler : MonoBehaviour
 #if !UNITY_EDITOR
         InputSystem.EnableDevice(Accelerometer.current);
 #endif
+        LoadUserSettings();
+    }
+
+    private void LoadUserSettings()
+    {
         joyStick_TiltButton = GameManager.Instance.playerSettings.settings.JoyStick_TiltController;
         JoyStickEnableHandler(joyStick_TiltButton);
 
         tiltSensitivity.value = GameManager.Instance.playerSettings.settings.tiltSensitivity;
         sensitivityValue.text = GameManager.Instance.playerSettings.settings.tiltSensitivity.ToString(".");
+
+        if (GameManager.Instance.playerSettings.settings.soundState)
+        {
+            OnUnMuteButtonPressed();
+        }
+        else
+        {
+            OnMuteButtonPressed();
+        }
     }
+
     private void GiftRewardUpdate(int coins, int diamonds) => Invoke(nameof(UpdateBalance), 0.1f);
     private void UpdateBalance()
     {

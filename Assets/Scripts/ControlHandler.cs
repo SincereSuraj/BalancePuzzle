@@ -34,6 +34,8 @@ public class ControlHandler : MonoBehaviour
     {
         cameraTransform = Camera.main.transform.parent;
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
+
+        JOYSTICK_TILTSTATE = GameManager.Instance.playerSettings.settings.JoyStick_TiltController;
     }
 
     private void EstablishBallConfiguration(float offset)
