@@ -1,4 +1,5 @@
 using Reusables.ScriptableObjectScripts.EventSystemScripts;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,32 +9,49 @@ namespace BalancePuzzle.Generator
 {
     public class MazeGenerator : MonoBehaviour
     {
+        [field: Header("Maze Data")]
         [field: SerializeField]
         public MazeDataSO MazeDataSO { get; private set; }
         [field: SerializeField]
         public MazeLevelDataSO MazeLevelDataSO { get; private set; }
         [field: SerializeField]
+
+        [field: Header("Maze Json")]
         public MazeJsonString[] MazeLevelJsonString { get; private set; }
         [field: SerializeField]
+
+        [field: Header("Maze Rings")]
         public Transform MazeRingParentTransform { get; private set; }
         [field: SerializeField]
         public Transform BaseRingParentTransform { get; private set; }
-
         private List<GameObject> _spawnedRingList = new();
+
+        [field: Header("Maze Blocks")]
         private int[] _listOfIndexesOfNonSpawningParts;
         private int[] _listOfIndexesOfBlocksToBeGenerated;
 
+        [field: Header("Level Data")]
         [SerializeField]
         private bool isTestingLevel;
         [SerializeField]
         [Range(1, 6)]
         private int testLevel;
 
+        [field: Header("Key Data")]
         [SerializeField]
         private GameObject key;
         [SerializeField]
         private GameObject keyParent;
 
+        [field: Header("Key Data")]
+        [SerializeField]
+        private float ringGeneratationTime = 0.01f;
+        [SerializeField]
+        private float keyAndBallGenerationTime = 0.1f;
+        private WaitForSeconds _ringGenerationWaitForSeconds;
+        private WaitForSeconds _keyAndBallGenerationWaitForSeconds;
+
+        [field: Header("Events")]
         [SerializeField]
         private IntEventChannelSO OnStartLevel;
         [SerializeField]
@@ -43,6 +61,9 @@ namespace BalancePuzzle.Generator
 
         private void Awake()
         {
+            _ringGenerationWaitForSeconds = new WaitForSeconds(ringGeneratationTime);
+            _keyAndBallGenerationWaitForSeconds = new WaitForSeconds(keyAndBallGenerationTime);
+
             OnStartLevel.Event += DestroyPreviousRingAndGenerateRing;
         }
 
@@ -52,10 +73,15 @@ namespace BalancePuzzle.Generator
             DestroyPreviousRingAndGenerateRing(testLevel);
         }
 
-        private void LoadRing(int level)
+        private IEnumerator LoadRing(int level)
         {
             _spawnedRingList.Clear();
             MazeLevel mazeLevelData = JsonUtility.FromJson<MazeLevel>(MazeLevelJsonString[level].levelJsonString);
+
+            for (int i = 0; i < mazeLevelData.rings.Length; i++)
+            {
+                Instantiate(MazeDataSO.mazeData[i].baseRingGameobject, BaseRingParentTransform);
+            }
 
             for (int i = 0; i < mazeLevelData.rings.Length; i++)
             {
@@ -67,7 +93,6 @@ namespace BalancePuzzle.Generator
                 _listOfIndexesOfNonSpawningParts = mazeLevelData.rings[i].gaps;
                 _listOfIndexesOfBlocksToBeGenerated = mazeLevelData.rings[i].blocks;
 
-                Instantiate(MazeDataSO.mazeData[i].baseRingGameobject, BaseRingParentTransform);
                 for (int j = 0; j < totalLoops; j++)
                 {
                     if (_listOfIndexesOfNonSpawningParts.ToList().FindIndex(value => value == j) != -1) continue;
@@ -80,10 +105,15 @@ namespace BalancePuzzle.Generator
                     }
                     else if (i < mazeLevelData.rings.Length - 2) _spawnedRingList.Add(mazeRing);
                     mazeRing.transform.rotation = Quaternion.Euler(0, j * MazeDataSO.mazeData[i].ringAngleOffset, 0);
+                    yield return _ringGenerationWaitForSeconds;
                 }
             }
+
+            yield return _keyAndBallGenerationWaitForSeconds;
             float spawnBallPositionOffset = 0.765f + ((mazeLevelData.rings.Length - 2) * .73f);
             OnSpawnBall.Raise(spawnBallPositionOffset);
+
+            yield return _keyAndBallGenerationWaitForSeconds;
             int randomKeyIndex = Random.Range(0, _spawnedRingList.Count);
             GenerateKeyPosition(_spawnedRingList[randomKeyIndex]);
         }
@@ -170,8 +200,7 @@ namespace BalancePuzzle.Generator
         private void DestroyPreviousRingAndGenerateRing(int level)
         {
             DestroyIfRingAlreadyExist();
-
-            LoadRing((level - 1) % MazeLevelJsonString.Length);
+            StartCoroutine(LoadRing((level - 1) % MazeLevelJsonString.Length));
         }
 
         public void GenerateRing()
@@ -195,6 +224,8 @@ namespace BalancePuzzle.Generator
         private void OnDestroy()
         {
             OnStartLevel.Event -= DestroyPreviousRingAndGenerateRing;
+
+            StopAllCoroutines();
         }
     }
 }
