@@ -42,11 +42,6 @@ namespace BalancePuzzle.ManagerScripts
         [SerializeField]
         private VoidEventChannelSO OnUnMute;
 
-        private void Start()
-        {
-            UnMute();
-        }
-
         private void OnEnable()
         {
             OnSfxAudioPlay.Event += PlaySfxAudio;
@@ -75,12 +70,16 @@ namespace BalancePuzzle.ManagerScripts
         {
             muteSnapshot.TransitionTo(muteUnmuteTransitionTime);
             audioData.SetMute(true);
+            GameManager.Instance.playerSettings.settings.soundState = false;
+            GameManager.Instance.playerSettings.WritePlayerSettings();
         }
 
         private void UnMute()
         {
             unmuteSnapshot.TransitionTo(muteUnmuteTransitionTime);
             audioData.SetMute(false);
+            GameManager.Instance.playerSettings.settings.soundState = true;
+            GameManager.Instance.playerSettings.WritePlayerSettings();
         }
 
         private void OnDisable()
