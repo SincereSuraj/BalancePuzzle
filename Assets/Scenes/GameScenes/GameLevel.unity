@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.12731749, g: 0.13414757, b: 0.1210787, a: 1}
+  m_IndirectSpecularColor: {r: 0.1273174, g: 0.13414761, b: 0.12107885, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -580,6 +580,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 2048
   OnWinStateEnter: {fileID: 11400000, guid: df44371308ed8094ebd8b2fff97b8e09, type: 2}
+  OnSfxPlay: {fileID: 0}
+  keyTakeAudioClip: {fileID: 0}
 --- !u!1 &30760947
 GameObject:
   m_ObjectHideFlags: 0
@@ -31311,6 +31313,8 @@ MonoBehaviour:
   testLevel: 1
   key: {fileID: 6899264083204147111, guid: c31b501425f49f143a52511ca8b8b4e7, type: 3}
   keyParent: {fileID: 148720038429671162}
+  ringGeneratationTime: 0.01
+  keyAndBallGenerationTime: 0.1
   OnStartLevel: {fileID: 11400000, guid: 9f17c6b72d4dcb74bbd36e0eb5d702e5, type: 2}
   OnSpawnBall: {fileID: 11400000, guid: 340564a995dd4064eb2b68e6198ac9f3, type: 2}
 --- !u!4 &8349211816720911055
@@ -31348,8 +31352,9 @@ MonoBehaviour:
   rotationRate: 10
   maxTilt: 20
   cameraTiltFactor: 0.3
-  TILT_SENSITIVITY: 5
   OnSpawnBall: {fileID: 11400000, guid: 340564a995dd4064eb2b68e6198ac9f3, type: 2}
+  OnPlayerSettingUpdate: {fileID: 11400000, guid: 2660899d6c6ae2549a559a34ff998f8b,
+    type: 2}
 --- !u!4 &8803354233710864623
 Transform:
   m_ObjectHideFlags: 0
