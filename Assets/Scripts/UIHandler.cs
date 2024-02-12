@@ -12,6 +12,8 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 public class UIHandler : MonoBehaviour
 {
     public Button tiltButton, joyStickButton, muteButton, umMuteButton;
+    public Slider tiltSensitivity;
+    public TextMeshProUGUI sensitivityValue;
     public RectTransform joyStickRect;
 
     public GameObject PauseMenu;
@@ -21,7 +23,7 @@ public class UIHandler : MonoBehaviour
 
     private GameObject tiltButtonObject, joyStickButtonObject;
 
-    private bool joyStick_TiltButton = false;
+    private bool joyStick_TiltButton = true;
     private InputHandlingSystem touchInput;
 
     [SerializeField]
@@ -32,6 +34,8 @@ public class UIHandler : MonoBehaviour
     private VoidEventChannelSO OnMute;
     [SerializeField]
     private VoidEventChannelSO OnUnMute;
+    [SerializeField]
+    private VoidEventChannelSO OnPlayerSettingUpdate;
 
     private void Awake()
     {
@@ -39,10 +43,13 @@ public class UIHandler : MonoBehaviour
 
         muteButton.onClick.AddListener(OnMuteButtonPressed);
         umMuteButton.onClick.AddListener(OnUnMuteButtonPressed);
+
+        tiltSensitivity.onValueChanged.AddListener(SensitivityUpdate);
     }
     private void OnEnable()
     {
         touchInput.Enable();
+
     }
     private void OnDisable()
     {
@@ -59,6 +66,11 @@ public class UIHandler : MonoBehaviour
 #if !UNITY_EDITOR
         InputSystem.EnableDevice(Accelerometer.current);
 #endif
+        joyStick_TiltButton = GameManager.Instance.playerSettings.settings.JoyStick_TiltController;
+        JoyStickEnableHandler(joyStick_TiltButton);
+
+        tiltSensitivity.value = GameManager.Instance.playerSettings.settings.tiltSensitivity;
+        sensitivityValue.text = GameManager.Instance.playerSettings.settings.tiltSensitivity.ToString(".");
     }
     private void GiftRewardUpdate(int coins, int diamonds) => Invoke(nameof(UpdateBalance), 0.1f);
     private void UpdateBalance()
@@ -129,15 +141,18 @@ public class UIHandler : MonoBehaviour
         if (!joyStick_TiltButton)
         {
             joyStick_TiltButton = true;
-            JoyStickEnableHandler(joyStick_TiltButton);
+            JoyStickEnableHandler(true);
         }
     }
     private void JoyStickEnableHandler(bool state)
     {
-        //levelController.ChangeJoyStickState(state);
+
+        GameManager.Instance.playerSettings.settings.JoyStick_TiltController = state;
+        OnPlayerSettingUpdate.Raise();
         tiltButtonObject.SetActive(state);
         if (state) joyStickRect.position = new Vector3(Screen.width * 0.5f, 350, 0);
         joyStickButtonObject.SetActive(!state);
+
 #if !UNITY_EDITOR
         if (state)
         {
@@ -149,6 +164,14 @@ public class UIHandler : MonoBehaviour
         }
 #endif
     }
+    public void SensitivityUpdate(float  newValue)
+    {
+        GameManager.Instance.playerSettings.settings.tiltSensitivity = (int)newValue;
+        sensitivityValue.text = newValue.ToString(".");
+
+        OnPlayerSettingUpdate.Raise();
+    }
+
     public void ExitButtonPressed()
     {
         Application.Quit();
@@ -180,6 +203,7 @@ public class UIHandler : MonoBehaviour
 
         muteButton.onClick.RemoveAllListeners();
         umMuteButton.onClick.RemoveAllListeners();
+        tiltSensitivity.onValueChanged.RemoveAllListeners();
 
 #if !UNITY_EDITOR
         InputSystem.DisableDevice(Accelerometer.current);

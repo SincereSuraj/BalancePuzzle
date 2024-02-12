@@ -1,4 +1,3 @@
-using BalancePuzzle.Generator;
 using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,7 +9,11 @@ public class ControlHandler : MonoBehaviour
     public float rotationRate = 20, maxTilt = 10;
 
     [Range(0, 1)] public float cameraTiltFactor = 0.3f;
-    [Range(1, 10)] public float TILT_SENSITIVITY = 3f;
+
+
+    private float TILT_SENSITIVITY = 3f;
+    private bool JOYSTICK_TILTSTATE = true;
+
     private Transform cameraTransform;
     private Vector3 additiveInput, applyRotation = Vector3.zero;
     private GameObject[] pinBalls;
@@ -18,10 +21,13 @@ public class ControlHandler : MonoBehaviour
 
     [SerializeField]
     private FloatEventChannelSO OnSpawnBall;
+    [SerializeField]
+    private VoidEventChannelSO OnPlayerSettingUpdate;
 
     private void Awake()
     {
         OnSpawnBall.Event += EstablishBallConfiguration;
+        OnPlayerSettingUpdate.Event += InActSetting;
         inputs = new InputHandlingSystem();
     }
     private void Start()
@@ -40,6 +46,11 @@ public class ControlHandler : MonoBehaviour
             pinBalls[i] = Instantiate(pinBallPrefab, ballPosition, Quaternion.identity, transform);
         }
     }
+    private void InActSetting()
+    {
+        TILT_SENSITIVITY = GameManager.Instance.playerSettings.settings.tiltSensitivity;
+        JOYSTICK_TILTSTATE = GameManager.Instance.playerSettings.settings.JoyStick_TiltController;
+    }
     private void FixedUpdate()
     {
         CollectInput();
@@ -49,20 +60,23 @@ public class ControlHandler : MonoBehaviour
     private void CollectInput()
     {
         Vector3 reading = Vector3.zero;
-        if (Application.platform != RuntimePlatform.WindowsPlayer && Application.platform != RuntimePlatform.WindowsEditor)
+        if (JOYSTICK_TILTSTATE)
         {
+            reading = inputs.FindAction("JoyStick").ReadValue<Vector2>();
+        }
+        else
+        {
+            if (Application.platform == RuntimePlatform.WindowsEditor || Application.platform == RuntimePlatform.WindowsPlayer)
+                return;
             if (Accelerometer.current.enabled)
             {
                 Vector3 tiltDir = inputs.FindAction("Accelerometer").ReadValue<Vector3>().normalized;
                 tiltDir.z = 0;
-                float tiltMag = Mathf.Clamp(tiltDir.magnitude * TILT_SENSITIVITY, -1, 1);
-                reading = tiltDir * tiltMag;
+                float tiltMag = Mathf.Clamp(tiltDir.magnitude * TILT_SENSITIVITY * 5, -1, 1);
+                reading += tiltDir * tiltMag;
             }
         }
-        else
-        {
-            reading = inputs.FindAction("JoyStick").ReadValue<Vector2>();
-        }
+
         additiveInput = new Vector3(reading.y, 0, -reading.x);
     }
     private void CalculateRotation()
@@ -88,5 +102,6 @@ public class ControlHandler : MonoBehaviour
     private void OnDestroy()
     {
         OnSpawnBall.Event -= EstablishBallConfiguration;
+        OnPlayerSettingUpdate.Event -= InActSetting;
     }
 }
