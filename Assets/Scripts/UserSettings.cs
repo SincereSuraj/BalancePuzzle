@@ -15,7 +15,7 @@ public class UserSettings
                new SettingsParameter
                {
                    JoyStick_TiltController = true,
-                   tiltSensitivity = 5,
+                   tiltSensitivity = Vector3.zero,
                    soundState = true,
                    vibration = true
                })));
@@ -30,7 +30,7 @@ public class UserSettings
 public struct SettingsParameter
 {
     public bool JoyStick_TiltController;
-    public int tiltSensitivity;
+    public Vector3 tiltSensitivity;
     public bool soundState;
     public bool vibration;
 }
