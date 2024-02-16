@@ -12,7 +12,7 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 public class UIHandler : MonoBehaviour
 {
     public Button tiltButton, joyStickButton, muteButton, umMuteButton;
-    public Slider tiltSensitivity;
+
     public TextMeshProUGUI sensitivityValue;
     public RectTransform joyStickRect;
 
@@ -36,6 +36,8 @@ public class UIHandler : MonoBehaviour
     private VoidEventChannelSO OnUnMute;
     [SerializeField]
     private VoidEventChannelSO OnPlayerSettingUpdate;
+    [SerializeField]
+    private VoidEventChannelSO OnReadCallibration;
 
     private void Awake()
     {
@@ -43,8 +45,6 @@ public class UIHandler : MonoBehaviour
 
         muteButton.onClick.AddListener(OnMuteButtonPressed);
         umMuteButton.onClick.AddListener(OnUnMuteButtonPressed);
-
-        tiltSensitivity.onValueChanged.AddListener(SensitivityUpdate);
     }
     private void OnEnable()
     {
@@ -73,9 +73,6 @@ public class UIHandler : MonoBehaviour
     {
         joyStick_TiltButton = GameManager.Instance.playerSettings.settings.JoyStick_TiltController;
         JoyStickEnableHandler(joyStick_TiltButton);
-
-        tiltSensitivity.value = GameManager.Instance.playerSettings.settings.tiltSensitivity;
-        sensitivityValue.text = GameManager.Instance.playerSettings.settings.tiltSensitivity.ToString(".");
 
         if (GameManager.Instance.playerSettings.settings.soundState)
         {
@@ -179,12 +176,9 @@ public class UIHandler : MonoBehaviour
         }
 #endif
     }
-    public void SensitivityUpdate(float  newValue)
+    public void CallibrateTilt()
     {
-        GameManager.Instance.playerSettings.settings.tiltSensitivity = (int)newValue;
-        sensitivityValue.text = newValue.ToString(".");
-
-        OnPlayerSettingUpdate.Raise();
+        OnReadCallibration.Raise();
     }
 
     public void ExitButtonPressed()
@@ -218,8 +212,6 @@ public class UIHandler : MonoBehaviour
 
         muteButton.onClick.RemoveAllListeners();
         umMuteButton.onClick.RemoveAllListeners();
-        tiltSensitivity.onValueChanged.RemoveAllListeners();
-
 #if !UNITY_EDITOR
         InputSystem.DisableDevice(Accelerometer.current);
 #endif

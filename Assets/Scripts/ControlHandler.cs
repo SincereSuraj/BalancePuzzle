@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,11 +12,13 @@ public class ControlHandler : MonoBehaviour
     [Range(0, 1)] public float cameraTiltFactor = 0.3f;
 
 
-    private float TILT_SENSITIVITY = 3f;
     private bool JOYSTICK_TILTSTATE = true;
 
     private Transform cameraTransform;
+
+    private Vector3 TILT_CALIBRATION = Vector3.zero;
     private Vector3 additiveInput, applyRotation = Vector3.zero;
+
     private GameObject[] pinBalls;
     private InputHandlingSystem inputs;
 
@@ -23,11 +26,13 @@ public class ControlHandler : MonoBehaviour
     private FloatEventChannelSO OnSpawnBall;
     [SerializeField]
     private VoidEventChannelSO OnPlayerSettingUpdate;
-
+    [SerializeField]
+    private VoidEventChannelSO OnReadCallibration;
     private void Awake()
     {
         OnSpawnBall.Event += EstablishBallConfiguration;
         OnPlayerSettingUpdate.Event += InActSetting;
+        OnReadCallibration.Event += CaptureCallibration;
         inputs = new InputHandlingSystem();
     }
     private void Start()
@@ -36,6 +41,7 @@ public class ControlHandler : MonoBehaviour
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
         JOYSTICK_TILTSTATE = GameManager.Instance.playerSettings.settings.JoyStick_TiltController;
+        TILT_CALIBRATION = GameManager.Instance.playerSettings.settings.tiltSensitivity;
     }
 
     private void EstablishBallConfiguration(float offset)
@@ -50,8 +56,18 @@ public class ControlHandler : MonoBehaviour
     }
     private void InActSetting()
     {
-        TILT_SENSITIVITY = GameManager.Instance.playerSettings.settings.tiltSensitivity;
         JOYSTICK_TILTSTATE = GameManager.Instance.playerSettings.settings.JoyStick_TiltController;
+    }
+    private void CaptureCallibration()
+    {
+        if (Application.platform == RuntimePlatform.WindowsEditor || Application.platform == RuntimePlatform.WindowsPlayer)
+            return;
+        if (Accelerometer.current.enabled)
+        {
+            TILT_CALIBRATION = inputs.FindAction("Accelerometer").ReadValue<Vector3>();
+            TILT_CALIBRATION.z = 0;
+            GameManager.Instance.playerSettings.settings.tiltSensitivity = TILT_CALIBRATION;
+        }
     }
     private void FixedUpdate()
     {
@@ -72,10 +88,14 @@ public class ControlHandler : MonoBehaviour
                 return;
             if (Accelerometer.current.enabled)
             {
-                Vector3 tiltDir = inputs.FindAction("Accelerometer").ReadValue<Vector3>().normalized;
-                tiltDir.z = 0;
-                float tiltMag = Mathf.Clamp(tiltDir.magnitude * TILT_SENSITIVITY * 5, -1, 1);
-                reading += tiltDir * tiltMag;
+                Vector3 tilt = inputs.FindAction("Accelerometer").ReadValue<Vector3>();
+                tilt.z = 0;
+                tilt -= TILT_CALIBRATION;
+                Vector3 tiltDir = tilt.normalized;
+
+                float tiltMag = Mathf.Clamp(tilt.magnitude * 2.85f, -1, 1);
+
+                reading = tiltDir * tiltMag;
             }
         }
 
@@ -83,10 +103,16 @@ public class ControlHandler : MonoBehaviour
     }
     private void CalculateRotation()
     {
+        //applyRotation = new Vector3(
+        //    Mathf.Lerp(applyRotation.x, maxTilt, Time.fixedDeltaTime * rotationRate * additiveInput.x),
+        //    Mathf.Lerp(applyRotation.y, maxTilt, Time.fixedDeltaTime * rotationRate * additiveInput.y),
+        //    Mathf.Lerp(applyRotation.z, maxTilt, Time.fixedDeltaTime * rotationRate * additiveInput.z));
+
+        float t = Mathf.Clamp01(Time.fixedDeltaTime * rotationRate);
+        float lerpFactor = 1 - Mathf.Pow(1 - t, 5);
         applyRotation = new Vector3(
-            Mathf.Lerp(applyRotation.x, maxTilt * additiveInput.x, Time.fixedDeltaTime * rotationRate),
-            Mathf.Lerp(applyRotation.y, maxTilt * additiveInput.y, Time.fixedDeltaTime * rotationRate),
-            Mathf.Lerp(applyRotation.z, maxTilt * additiveInput.z, Time.fixedDeltaTime * rotationRate));
+                Mathf.Lerp(applyRotation.x, maxTilt * additiveInput.x, lerpFactor), 0,
+                Mathf.Lerp(applyRotation.z, maxTilt * additiveInput.z, lerpFactor));
     }
     private void ApplyRotation()
     {
@@ -105,5 +131,6 @@ public class ControlHandler : MonoBehaviour
     {
         OnSpawnBall.Event -= EstablishBallConfiguration;
         OnPlayerSettingUpdate.Event -= InActSetting;
+        OnReadCallibration.Event -= CaptureCallibration;
     }
 }

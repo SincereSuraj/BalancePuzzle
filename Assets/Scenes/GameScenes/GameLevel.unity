@@ -31349,12 +31349,13 @@ MonoBehaviour:
   pinBallPrefab: {fileID: 96654207962237901, guid: 55ac5d7802155d14c871e01d4ed8fc03,
     type: 3}
   pinBallSpawnY: 0.3
-  rotationRate: 10
+  rotationRate: 6
   maxTilt: 20
   cameraTiltFactor: 0.3
   OnSpawnBall: {fileID: 11400000, guid: 340564a995dd4064eb2b68e6198ac9f3, type: 2}
   OnPlayerSettingUpdate: {fileID: 11400000, guid: 2660899d6c6ae2549a559a34ff998f8b,
     type: 2}
+  OnReadCallibration: {fileID: 11400000, guid: a9a121e6933dee547aeea0e4291ed19f, type: 2}
 --- !u!4 &8803354233710864623
 Transform:
   m_ObjectHideFlags: 0
