@@ -111,11 +111,12 @@ namespace BalancePuzzle.Generator
 
             yield return _keyAndBallGenerationWaitForSeconds;
             float spawnBallPositionOffset = 0.765f + ((mazeLevelData.rings.Length - 2) * .73f);
-            OnSpawnBall.Raise(spawnBallPositionOffset);
 
             yield return _keyAndBallGenerationWaitForSeconds;
             int randomKeyIndex = Random.Range(0, _spawnedRingList.Count);
             GenerateKeyPosition(_spawnedRingList[randomKeyIndex]);
+
+            OnSpawnBall.Raise(spawnBallPositionOffset);
         }
 
         private void SpwanRing()
