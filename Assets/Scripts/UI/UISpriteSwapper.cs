@@ -5,35 +5,18 @@ namespace BalancePuzzle.UI
 {
     public class UISpriteSwapper : MonoBehaviour
     {
-        private Button _button;
-
         [Header("Sprite Swap")]
         [SerializeField]
         private Sprite onSprite;
         [SerializeField]
         private Sprite offSprite;
 
-        private void Awake()
+        public void SwapUI(Image image, bool on)
         {
-            _button = GetComponent<Button>();
-        }
-
-        private void OnEnable()
-        {
-            _button.onClick.AddListener(SwapUI);
-        }
-
-        private void SwapUI()
-        {
-            if (_button.image.sprite == offSprite)
-                _button.image.sprite = onSprite;
+            if (on)
+                image.sprite = onSprite;
             else
-                _button.image.sprite = offSprite;
-        }
-
-        private void OnDisable()
-        {
-            _button.onClick.RemoveAllListeners();
+                image.sprite = offSprite;
         }
     }
 }

@@ -1,4 +1,6 @@
+using BalancePuzzle.UI;
 using DG.Tweening;
+using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,9 +23,24 @@ namespace BalancePuzzle
         [SerializeField]
         private Button settingButton;
 
+        [Header("Sound Settings")]
+        [SerializeField]
+        private Button soundButton;
+        [SerializeField]
+        private UISpriteSwapper soundSpriteSwapper;
+
+        [Header("Events")]
+        [SerializeField]
+        private VoidEventChannelSO OnMute;
+        [SerializeField]
+        private VoidEventChannelSO OnUnMute;
+
         private void Start()
         {
             settingButton.onClick.AddListener(ScaleAnimate);
+            soundButton.onClick.AddListener(SoundControl);
+
+            LoadSettings();
         }
 
         private void ScaleAnimate()
@@ -45,9 +62,43 @@ namespace BalancePuzzle
             }
         }
 
+        private void LoadSettings()
+        {
+            LoadSound();
+        }
+
+        private void SoundControl()
+        {
+            if (GameManager.Instance.playerSettings.settings.soundState)
+                OnMuteButtonPressed();
+            else
+                OnUnMuteButtonPressed();
+        }
+
+        private void LoadSound()
+        {
+            if (GameManager.Instance.playerSettings.settings.soundState)
+                OnUnMuteButtonPressed();
+            else
+                OnMuteButtonPressed();
+        }
+
+        private void OnMuteButtonPressed()
+        {
+            OnMute.Raise();
+            soundSpriteSwapper.SwapUI(soundButton.image, false);
+        }
+
+        private void OnUnMuteButtonPressed()
+        {
+            OnUnMute.Raise();
+            soundSpriteSwapper.SwapUI(soundButton.image, true);
+        }
+
         private void OnDestroy()
         {
             settingButton.onClick.RemoveAllListeners();
+            soundButton.onClick.RemoveAllListeners();
         }
     }
 }
