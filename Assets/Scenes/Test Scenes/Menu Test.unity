@@ -955,6 +955,10 @@ MonoBehaviour:
   timeToScale: 0.4
   settingRectTransform: {fileID: 7598749151537266852}
   settingButton: {fileID: 6957311262196969472}
+  soundButton: {fileID: 983221740}
+  soundSpriteSwapper: {fileID: 983221742}
+  OnMute: {fileID: 11400000, guid: a0899adad8dec3c449c8b94cab798cee, type: 2}
+  OnUnMute: {fileID: 11400000, guid: e1a5106249f483048b61411a3922b141, type: 2}
 --- !u!114 &7598749151537266857
 MonoBehaviour:
   m_ObjectHideFlags: 0
