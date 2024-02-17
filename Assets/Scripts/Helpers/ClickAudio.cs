@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 
 namespace Helpers
 {
-    public class ClickAudio : MonoBehaviour, IPointerClickHandler, IPointerDownHandler
+    public class ClickAudio : MonoBehaviour, IPointerClickHandler, IPointerUpHandler
     {
         [Header("Audio Clips")]
         [SerializeField]
@@ -19,7 +19,7 @@ namespace Helpers
 
         }
 
-        public void OnPointerDown(PointerEventData eventData)
+        public void OnPointerUp(PointerEventData eventData)
         {
             Play();
         }

@@ -760,6 +760,7 @@ GameObject:
   - component: {fileID: 1916376757}
   - component: {fileID: 1916376756}
   - component: {fileID: 1916376759}
+  - component: {fileID: 1916376760}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -838,6 +839,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uiAnimation: {fileID: 132233082}
+--- !u!114 &1916376760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916376754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 849e32388a4fbcd4fabbe773376ab8b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickAudioClip: {fileID: 8300000, guid: 55c57408bb157244ca1ea0c55ba7abeb, type: 3}
+  OnSfxAudioPlay: {fileID: 11400000, guid: ce1d3bc36f47b9941baa7b25f2876669, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
