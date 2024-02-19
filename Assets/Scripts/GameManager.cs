@@ -70,7 +70,7 @@ public class GameManager : Singleton<GameManager>
 
     private PlayerDataHandler playerStat;
 
-    public override void Awake()
+    protected override void Awake()
     {
         base.Awake();
         playerStat = new PlayerDataHandler();

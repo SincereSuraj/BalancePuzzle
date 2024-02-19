@@ -9,7 +9,7 @@ namespace Helpers
         [SerializeField]
         private bool dontDestroyOnLoad;
 
-        public virtual void Awake()
+        protected virtual void Awake()
         {
             if (Instance == null)
             {

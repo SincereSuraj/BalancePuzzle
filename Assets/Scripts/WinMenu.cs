@@ -1,3 +1,4 @@
+using BalancePuzzle;
 using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using System;
 using TMPro;
@@ -91,7 +92,8 @@ public class WinMenu : MonoBehaviour
     
     public void PlaySameLevel()
     {
-        OnLevelComplete.Raise(currentLevel);
+        SceneLoadManager.Instance.LoadScene(0);
+        //OnLevelComplete.Raise(currentLevel);
     }
     private void OnDestroy()
     {
