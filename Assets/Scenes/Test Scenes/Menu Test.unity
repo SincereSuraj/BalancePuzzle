@@ -897,7 +897,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 40, y: -30}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 130, y: 130}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &7598749151537266854
 MonoBehaviour:
@@ -927,10 +927,10 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 15
+    m_Top: 30
     m_Bottom: 0
   m_ChildAlignment: 1
-  m_Spacing: 40
+  m_Spacing: 49
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -950,8 +950,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ac456561b127cf42ad135ef0e8533e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  yHeightScaleMaximum: 450
-  yHeightScaleMininum: 100
+  yHeightScaleMaximum: 500
+  yHeightScaleMininum: 130
   timeToScale: 0.4
   settingRectTransform: {fileID: 7598749151537266852}
   settingButton: {fileID: 6957311262196969472}
