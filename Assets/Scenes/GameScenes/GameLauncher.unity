@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.17276813, g: 0.21589187, b: 0.29782563, a: 1}
+  m_IndirectSpecularColor: {r: 0.17276844, g: 0.21589245, b: 0.2978263, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -856,6 +856,7 @@ GameObject:
   m_Component:
   - component: {fileID: 123291638}
   - component: {fileID: 123291639}
+  - component: {fileID: 123291640}
   m_Layer: 0
   m_Name: Scene Loader
   m_TagString: Untagged
@@ -893,6 +894,24 @@ MonoBehaviour:
   scenes:
   - scene: {fileID: 102900000, guid: a3ff11e4c076a9744a2520591cf785aa, type: 3}
     sceneName: Sound Manager
+  - scene: {fileID: 102900000, guid: 9acae7840ad557d4eb0d2755259a5ddf, type: 3}
+    sceneName: Screen Transition
+--- !u!114 &123291640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123291637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23bccddc2dc2c844e91e6e93e786da2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dontDestroyOnLoad: 0
+  OnScreenTransitionFadeIn: {fileID: 11400000, guid: 9f743653f39eaac4b8ff7658a0129752,
+    type: 2}
+  fadeInTime: 0.3
 --- !u!1 &168427798
 GameObject:
   m_ObjectHideFlags: 0
@@ -10107,6 +10126,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1683553373}
   m_CullTransparentMesh: 1
+--- !u!1 &1706869439
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1706869440}
+  - component: {fileID: 1706869441}
+  m_Layer: 0
+  m_Name: FadeOut At Start
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1706869440
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706869439}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1706869441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706869439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: def1dbe7c3d42d4439df7377eb8838a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnScreenTransitionFadeOut: {fileID: 11400000, guid: 730f69e7c51fb7b47b8165fa4cbbbe24,
+    type: 2}
 --- !u!1 &1722741738
 GameObject:
   m_ObjectHideFlags: 0
@@ -12911,3 +12976,4 @@ SceneRoots:
   - {fileID: 123291638}
   - {fileID: 1991458618}
   - {fileID: 1172607561}
+  - {fileID: 1706869440}
