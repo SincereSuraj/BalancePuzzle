@@ -1786,8 +1786,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ac456561b127cf42ad135ef0e8533e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  yHeightScaleMaximum: 500
-  yHeightScaleMininum: 130
+  yHeightScaleMaximum: 360
+  yHeightScaleMininum: 0
   timeToScale: 0.4
   settingRectTransform: {fileID: 7598749151537266852}
   settingButton: {fileID: 6957311262196969472}
