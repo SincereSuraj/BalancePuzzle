@@ -1,4 +1,3 @@
-using DG.Tweening;
 using Reusables.ScriptableObjectScripts.EventSystemScripts;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,8 +14,7 @@ public class ControlHandler : MonoBehaviour
     private bool JOYSTICK_TILTSTATE = true;
 
     private Transform cameraTransform;
-
-    private Vector3 TILT_CALIBRATION = Vector3.zero;
+    private Vector2 TILT_CALIBRATION = Vector2.zero;
     private Vector3 additiveInput, applyRotation = Vector3.zero;
 
     private GameObject[] pinBalls;
@@ -41,7 +39,7 @@ public class ControlHandler : MonoBehaviour
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
         JOYSTICK_TILTSTATE = GameManager.Instance.playerSettings.settings.JoyStick_TiltController;
-        TILT_CALIBRATION = GameManager.Instance.playerSettings.settings.tiltSensitivity;
+        //TILT_CALIBRATION = GameManager.Instance.playerSettings.settings.tiltSensitivity;
     }
 
     private void EstablishBallConfiguration(float offset)
@@ -64,9 +62,17 @@ public class ControlHandler : MonoBehaviour
             return;
         if (Accelerometer.current.enabled)
         {
-            TILT_CALIBRATION = inputs.FindAction("Accelerometer").ReadValue<Vector3>();
-            TILT_CALIBRATION.z = 0;
-            GameManager.Instance.playerSettings.settings.tiltSensitivity = TILT_CALIBRATION;
+            Vector3 dir = inputs.FindAction("Accelerometer").ReadValue<Vector3>().normalized;
+
+            Vector3 reading = new Vector3(Mathf.Abs(dir.x), Mathf.Abs(dir.y), Mathf.Abs(dir.z));
+            Vector3 negative = new Vector3(dir.x / reading.x, dir.y / reading.y, dir.z / reading.z);
+
+            Vector3 angle = new Vector3(
+                -negative.x * Mathf.Asin(reading.x) * Mathf.Rad2Deg,
+                negative.y * Mathf.Asin(reading.y) * Mathf.Rad2Deg, 0);
+
+            TILT_CALIBRATION = new Vector2(angle.y, angle.x);
+            //GameManager.Instance.playerSettings.settings.tiltSensitivity = TILT_CALIBRATION;
         }
     }
     private void FixedUpdate()
@@ -88,26 +94,30 @@ public class ControlHandler : MonoBehaviour
                 return;
             if (Accelerometer.current.enabled)
             {
-                Vector3 tilt = inputs.FindAction("Accelerometer").ReadValue<Vector3>();
+                Vector3 dir = inputs.FindAction("Accelerometer").ReadValue<Vector3>().normalized;
+                Vector2 yzPlane = new Vector2(dir.z, dir.y);    // rotate in x-axis
+                Vector2 rotatedYZ = new Vector2(
+                    yzPlane.x * Mathf.Cos(TILT_CALIBRATION.x * Mathf.Deg2Rad) - yzPlane.y * Mathf.Sin(TILT_CALIBRATION.x * Mathf.Deg2Rad),
+                    yzPlane.x * Mathf.Sin(TILT_CALIBRATION.x * Mathf.Deg2Rad) + yzPlane.y * Mathf.Cos(TILT_CALIBRATION.x * Mathf.Deg2Rad)
+                    );
+
+                Vector2 xzPlane = new Vector2(dir.x, rotatedYZ.x);  //rotate in y-axix
+                Vector2 rotatedXY = new Vector2(
+                    xzPlane.x * Mathf.Cos(TILT_CALIBRATION.y * Mathf.Deg2Rad) - xzPlane.y * Mathf.Sin(TILT_CALIBRATION.y * Mathf.Deg2Rad),
+                    xzPlane.x * Mathf.Sin(TILT_CALIBRATION.y * Mathf.Deg2Rad) + xzPlane.y * Mathf.Cos(TILT_CALIBRATION.y * Mathf.Deg2Rad)
+                    );
+                Vector3 tilt = new Vector3(rotatedXY.x, rotatedYZ.y, rotatedXY.y);
+                
                 tilt.z = 0;
-                tilt -= TILT_CALIBRATION;
                 Vector3 tiltDir = tilt.normalized;
-
                 float tiltMag = Mathf.Clamp(tilt.magnitude * 2.85f, -1, 1);
-
                 reading = tiltDir * tiltMag;
             }
         }
-
         additiveInput = new Vector3(reading.y, 0, -reading.x);
     }
     private void CalculateRotation()
     {
-        //applyRotation = new Vector3(
-        //    Mathf.Lerp(applyRotation.x, maxTilt, Time.fixedDeltaTime * rotationRate * additiveInput.x),
-        //    Mathf.Lerp(applyRotation.y, maxTilt, Time.fixedDeltaTime * rotationRate * additiveInput.y),
-        //    Mathf.Lerp(applyRotation.z, maxTilt, Time.fixedDeltaTime * rotationRate * additiveInput.z));
-
         float t = Mathf.Clamp01(Time.fixedDeltaTime * rotationRate);
         float lerpFactor = 1 - Mathf.Pow(1 - t, 5);
         applyRotation = new Vector3(
