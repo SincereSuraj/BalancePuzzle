@@ -1,10 +1,9 @@
-using Cinemachine.Utility;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class callibrator : MonoBehaviour
 {
-    public Transform cylinder,dir,tilt;
+    public Transform cylinder, dir, tilt;
     private InputHandlingSystem inputhand;
     private Vector3 reading = Vector3.zero, negative = Vector3.one;
     private Vector3 additiveInput;
@@ -13,7 +12,6 @@ public class callibrator : MonoBehaviour
     private Vector2 Calibration = Vector2.zero;     // x: rotate in x axis, y: rotate in z axis.
     private Vector3 applyRotation;
 
-    // Start is called before the first frame update
     void Awake()
     {
         inputhand = new InputHandlingSystem();
@@ -35,16 +33,24 @@ public class callibrator : MonoBehaviour
             return;
         if (Accelerometer.current.enabled)
         {
+            //Read [AngularAcceleration] Input Using from Accelerometer using new InputSystem
             Vector3 dir = inputhand.FindAction("Accelerometer").ReadValue<Vector3>().normalized;
+
+//------------------------------------------------------------------------------
+
+            //Convert Input Direction into ROtational Angle for Calibration angles
             reading = new Vector3(Mathf.Abs(dir.x), Mathf.Abs(dir.y), Mathf.Abs(dir.z));
             negative = new Vector3(dir.x / reading.x, dir.y / reading.y, dir.z / reading.z);
 
             Vector3 angle = new Vector3(
-                negative.x * Mathf.Lerp(0, 90, reading.x),
-                negative.y * Mathf.Lerp(0, 90, reading.y),
-                negative.z * Mathf.Lerp(0, 90, reading.z)
-                );
+                -negative.x * Mathf.Asin(reading.x) * Mathf.Rad2Deg,
+                negative.y * Mathf.Asin(reading.y) * Mathf.Rad2Deg,
+                negative.z * Mathf.Asin(reading.z) * Mathf.Rad2Deg);
+
             Calibration = new Vector2(angle.y, angle.x);
+            
+            
+            
             transform.localRotation = Quaternion.Euler(angle.y, 0, angle.x);
         }
     }
@@ -54,29 +60,29 @@ public class callibrator : MonoBehaviour
             return;
         if (Accelerometer.current.enabled)
         {
+            //Read [AngularAcceleration] Input Using from Accelerometer using new InputSystem
             Vector3 dir = inputhand.FindAction("Accelerometer").ReadValue<Vector3>().normalized;
+            
+//------------------------------------------------------------------------------
 
-            Vector2 yzPlane = new Vector2(dir.z, dir.y);    // rorate in x-axis
+            //Creating Calibrated Tilt Direction
+            Vector2 yzPlane = new Vector2(dir.z, dir.y);    // rotate in x-axis
             Vector2 rotatedYZ = new Vector2(
                 yzPlane.x * Mathf.Cos(Calibration.x * Mathf.Deg2Rad) - yzPlane.y * Mathf.Sin(Calibration.x * Mathf.Deg2Rad),
                 yzPlane.x * Mathf.Sin(Calibration.x * Mathf.Deg2Rad) + yzPlane.y * Mathf.Cos(Calibration.x * Mathf.Deg2Rad)
                 );
 
-            Vector2 xyPlane = new Vector2(dir.x, rotatedYZ.x);
+            Vector2 xyPlane = new Vector2(dir.x, rotatedYZ.x);  //rotate in z-axix
             Vector2 rotatedXY = new Vector2(
                 xyPlane.x * Mathf.Cos(Calibration.y * Mathf.Deg2Rad) - xyPlane.y * Mathf.Sin(Calibration.y * Mathf.Deg2Rad),
                 xyPlane.x * Mathf.Sin(Calibration.y * Mathf.Deg2Rad) + xyPlane.y * Mathf.Cos(Calibration.y * Mathf.Deg2Rad)
                 );
 
-            Vector3 tilt = new Vector3(rotatedXY.x,rotatedYZ.y,rotatedXY.y);
+            Vector3 tilt = new Vector3(rotatedXY.x, rotatedYZ.y, rotatedXY.y);
 
-            Debug.Log($"Input Dir:{dir} and calibrated Tilt:{tilt}");
-            Vector3 dirPos = new Vector3(dir.x,dir.z,dir.y);
-            this.dir.position = dirPos;
-            Vector3 tiltPos = new Vector3(tilt.x, tilt.z, tilt.y);
-            this.tilt.position = tiltPos;
+//------------------------------------------------------------------------------
 
-
+            // Find normalized tilt to be applied to rotating body
             tilt.z = 0;
             Vector3 tiltDir = tilt.normalized;
 
