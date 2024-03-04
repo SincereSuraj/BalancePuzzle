@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Effects/Screen Transition.unity
     guid: 9acae7840ad557d4eb0d2755259a5ddf
+  - enabled: 1
+    path: Assets/Scenes/UI Scenes/Settings And Collectables.unity
+    guid: 50bd764efe6d93b43a6a2e2022b31ba3
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 3b1e8de8dac70f547b8b90da49c078b7,
       type: 2}
