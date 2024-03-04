@@ -1,6 +1,5 @@
 using Helpers;
 using Reusables.ScriptableObjectScripts.EventSystemScripts;
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -17,6 +16,14 @@ public class GameManager : Singleton<GameManager>
     private IntIntEventChangeSO OnLevelRewardAdded;
     [SerializeField]
     private IntIntEventChangeSO OnGiftRewardAdded;
+
+    [Header("Events")]
+    [SerializeField]
+    private IntEventChannelSO OnStarCollected;
+    [SerializeField]
+    private IntEventChannelSO OnCoinCollected;
+    [SerializeField]
+    private IntEventChannelSO OnDiamondCollected;
 
     public int Level
     {
@@ -83,6 +90,10 @@ public class GameManager : Singleton<GameManager>
         OnLevelRewardAdded.Event += AddLevelReward;
         OnGiftRewardAdded.Event += AddGiftReward;
 
+        OnCoinCollected.Raise(Coin);
+        OnDiamondCollected.Raise(Diamond);
+        OnStarCollected.Raise(Key);
+
         LoadSceneWithConfig();
     }
     private void SceneManager_sceneLoaded(Scene scene, LoadSceneMode sceneMode)
@@ -110,11 +121,16 @@ public class GameManager : Singleton<GameManager>
         SceneManager.LoadScene(gameScene, LoadSceneMode.Additive);
         yield break;
     }
-    private void AddLevelReward(int coins, int xp) => playerStat.AddLevelCollection(coins, xp);
+    private void AddLevelReward(int coins, int xp)
+    {
+        playerStat.AddLevelCollection(coins, xp);
+        OnCoinCollected.Raise(Coin);
+    }
 
     public void AddKey()
     {
         Key++;
+        OnStarCollected.Raise(Key);
     }
     private void AddGiftReward(int coins, int diamonds) => playerStat.AddGiftCollection(coins, diamonds);
 

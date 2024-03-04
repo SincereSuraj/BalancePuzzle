@@ -10,6 +10,10 @@ public class PinBall : MonoBehaviour
     [SerializeField]
     private AudioClip keyTakeAudioClip;
 
+    [Header("Events")]
+    [SerializeField]
+    private IntEventChannelSO OnStarCollected;
+
     private void Start()
     {
         inventory = new Inventory { hasKey = false, levelCoinReward = 0, levelXpReward = 0 };
@@ -26,6 +30,7 @@ public class PinBall : MonoBehaviour
             UIHandler.UpdateKeyInventory(GameManager.Instance.Key + 1);
             collision.gameObject.SetActive(false); // Replace with key grab animation
             OnSfxPlay.Raise(keyTakeAudioClip);
+            OnStarCollected.Raise(GameManager.Instance.Key + 1);
         }
     }
 }
