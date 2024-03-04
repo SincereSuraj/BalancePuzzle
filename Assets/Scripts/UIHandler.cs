@@ -103,14 +103,14 @@ public class UIHandler : MonoBehaviour
     public static void UpdateKeyInventory(int keyCount)            //Using Static Method to access UpdateKeyMethod
     {
         int i;
-        for (i = 0; i < keyCount; i++)
-        {
-            thisPointer.startCountImg[i].color = Color.white;
-        }
-        for (; i < thisPointer.startCountImg.Length; i++)
-        {
-            thisPointer.startCountImg[i].color = Color.gray;
-        }
+        //for (i = 0; i < keyCount; i++)
+        //{
+        //    thisPointer.startCountImg[i].color = Color.white;
+        //}
+        //for (; i < thisPointer.startCountImg.Length; i++)
+        //{
+        //    thisPointer.startCountImg[i].color = Color.gray;
+        //}
     }
 
     private void SetJoyStickPosition(InputAction.CallbackContext obj)

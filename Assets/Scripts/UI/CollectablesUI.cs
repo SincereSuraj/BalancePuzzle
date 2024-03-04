@@ -11,6 +11,10 @@ namespace BalancePuzzle.UI
         [SerializeField]
         private Image[] starImages;
         [SerializeField]
+        private Sprite collectedStarSprite;
+        [SerializeField]
+        private Sprite unCollectedStarSprite;
+        [SerializeField]
         private TMP_Text coinText;
         [SerializeField]
         private TMP_Text diamondText;
@@ -23,7 +27,7 @@ namespace BalancePuzzle.UI
         [SerializeField]
         private IntEventChannelSO OnDiamondCollected;
 
-        private void Start()
+        private void Awake()
         {
             OnStarCollected.Event += StarCollectedUI;
             OnCoinCollected.Event += CoinCollectedUI;
@@ -32,13 +36,14 @@ namespace BalancePuzzle.UI
 
         private void StarCollectedUI(int stars)
         {
+            print(stars);
             for(int i = 0; i < stars; i++)
             {
-                starImages[i].gameObject.SetActive(true);
+                starImages[i].sprite = collectedStarSprite;
             }
             for(int i = stars; i < starImages.Length; i++)
             {
-                starImages[i].gameObject.SetActive(true);
+                starImages[i].sprite = unCollectedStarSprite;
             }
         }
 
