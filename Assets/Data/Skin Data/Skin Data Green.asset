@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc6b0e44083789d44a02176dc87ec349, type: 3}
   m_Name: Skin Data Green
   m_EditorClassIdentifier: 
+  <SkinName>k__BackingField: Green
   <SkinMaterial>k__BackingField: {fileID: 2100000, guid: bd396b663b9cf154193a4a8fd9a4ce5b,
     type: 2}
+  <IsLocked>k__BackingField: 1
