@@ -12,6 +12,8 @@ namespace BalancePuzzle.UI
         public SkinData SkinData { get; private set; }
         [SerializeField]
         private Image imageColor;
+        [SerializeField]
+        private Image lockImage;
 
         [Header("Events")]
         [SerializeField]
@@ -28,13 +30,19 @@ namespace BalancePuzzle.UI
 
         private void ChangeSkin()
         {
-            OnSkinChanged.Raise(SkinData);
+            OnSkinChanged.Raise(this);
         }
 
         public void SetSkinData(SkinData skinData)
         {
             SkinData = skinData;
             imageColor.color = skinData.SkinMaterial.color;
+            UnLock();
+        }
+
+        public void UnLock()
+        {
+            if (!SkinData.IsLocked) lockImage.gameObject.SetActive(false);
         }
     }
 }

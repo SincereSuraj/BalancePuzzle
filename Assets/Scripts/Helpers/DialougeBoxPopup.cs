@@ -14,10 +14,13 @@ namespace Helpers
         private GameObject dialougeBox;
 
         [SerializeField]
+        private TMP_Text questionText;
+        [SerializeField]
         private Button[] buttons;
 
-        public void ShowDialouge(Dictionary<string, Action> buttonProps)
+        public void ShowDialouge(Dictionary<string, Action> buttonProps, string question = null)
         {
+            if(question != null) questionText.text = question;
             dialougeBox.SetActive(true);
 
             for (int i = 0; i < buttons.Length; i++)

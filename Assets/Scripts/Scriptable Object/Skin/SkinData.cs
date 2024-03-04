@@ -6,6 +6,15 @@ namespace BalancePuzzle.ScriptableObjectScripts.Skin
     public class SkinData : ScriptableObject
     {
         [field: SerializeField]
+        public string SkinName { get; private set; }
+        [field: SerializeField]
         public Material SkinMaterial { get; private set; }
+        [field: SerializeField]
+        public bool IsLocked {get; private set;}
+
+        public void SetUnLocked()
+        {
+            IsLocked = false;
+        }
     }
 }
