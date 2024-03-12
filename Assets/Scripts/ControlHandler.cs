@@ -19,7 +19,7 @@ public class ControlHandler : MonoBehaviour
 
     private GameObject[] pinBalls;
     private InputHandlingSystem inputs;
-
+    private bool takeInputs = false;
     [SerializeField]
     private FloatEventChannelSO OnSpawnBall;
     [SerializeField]
@@ -39,7 +39,6 @@ public class ControlHandler : MonoBehaviour
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
         JOYSTICK_TILTSTATE = GameManager.Instance.playerSettings.settings.JoyStick_TiltController;
-        //TILT_CALIBRATION = GameManager.Instance.playerSettings.settings.tiltSensitivity;
     }
 
     private void EstablishBallConfiguration(float offset)
@@ -51,6 +50,7 @@ public class ControlHandler : MonoBehaviour
             Vector3 ballPosition = new Vector3(pos.x, pinBallSpawnY, pos.y);
             pinBalls[i] = Instantiate(pinBallPrefab, ballPosition, Quaternion.identity, transform);
         }
+        takeInputs = true;
     }
     private void InActSetting()
     {
@@ -72,14 +72,16 @@ public class ControlHandler : MonoBehaviour
                 negative.y * Mathf.Asin(reading.y) * Mathf.Rad2Deg, 0);
 
             TILT_CALIBRATION = new Vector2(angle.y, angle.x);
-            //GameManager.Instance.playerSettings.settings.tiltSensitivity = TILT_CALIBRATION;
         }
     }
     private void FixedUpdate()
     {
-        CollectInput();
-        CalculateRotation();
-        ApplyRotation();
+        if (takeInputs)
+        {
+            CollectInput();
+            CalculateRotation();
+            ApplyRotation();
+        }
     }
     private void CollectInput()
     {
